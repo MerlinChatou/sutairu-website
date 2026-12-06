@@ -2,7 +2,7 @@
 
 export default {
   watch: "./src, ./static",
-  themes: "sutairu,adjuvio,amelie,swiss",
+  themes: "sutairu,academics,adjuvio,amelie,swiss",
   output: "./src/routes/docs/v1/lib/generated/sutairu-v1.css",
   ext: "html,svelte,md",
   verbose: false,
