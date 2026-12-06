@@ -54,6 +54,16 @@ Start Sutairu using `npx` to scan your files and generate your CSS automatically
 npx sutairu
 ```
 
+### Build Once
+
+To generate the CSS a single time and exit, without watching for changes (useful in CI or a production build script), add the `--once` flag:
+
+```bash
+npx sutairu --once
+```
+
+Run `npx sutairu --version` (or `-V`) to check which version of Sutairu is installed.
+
 
 ## Explore More Options & Resources
 

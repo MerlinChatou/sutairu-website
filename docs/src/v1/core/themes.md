@@ -9,6 +9,8 @@ Sutairu comes with a collection of curated themes, each defining a unique visual
 | `sutairu` | The default balanced look: modern, neutral, and highly legible. |
 | `swiss` | High-contrast, bold typography, and a grid-focused aesthetic inspired by International Typographic Style. |
 | `adjuvio` | A softer, professional palette designed for complex dashboard interfaces and readability. |
+| `amelie` | A playful, handwritten-flavoured look pairing Agrave Pro with Playwrite FR Moderne script accents. |
+| `academics` | A scholarly, print-inspired look with EB Garamond titles, PT Sans body text, and an accessible code palette. |
 
 
 ## Configuration
@@ -19,7 +21,7 @@ By default, `Sutairu` only loads the core sutairu theme to keep your CSS bundle 
 Pass a comma-separated list to the `-t` flag:
 
 ```bash
-sutairu -t "sutairu,swiss,adjuvio"
+sutairu -t "sutairu,swiss,adjuvio,academics"
 ```
 
 ### Configuration file
@@ -31,7 +33,7 @@ You can provide themes as a comma-separated string:
 
 export default {
   // ...
-  themes: "sutairu,swiss,adjuvio",
+  themes: "sutairu,swiss,adjuvio,academics",
   // ...
 };
 ```

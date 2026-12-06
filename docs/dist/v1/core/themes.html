@@ -21,13 +21,21 @@
 <td align="left"><code>adjuvio</code></td>
 <td align="left">A softer, professional palette designed for complex dashboard interfaces and readability.</td>
 </tr>
+<tr>
+<td align="left"><code>amelie</code></td>
+<td align="left">A playful, handwritten-flavoured look pairing Agrave Pro with Playwrite FR Moderne script accents.</td>
+</tr>
+<tr>
+<td align="left"><code>academics</code></td>
+<td align="left">A scholarly, print-inspired look with EB Garamond titles, PT Sans body text, and an accessible code palette.</td>
+</tr>
 </tbody>
 </table>
 <h2 class="h2">Configuration</h2>
 <p>By default, <code>Sutairu</code> only loads the core sutairu theme to keep your CSS bundle size minimal. To enable additional themes, you must register them in your configuration or via the CLI.</p>
 <h3 class="h3">CLI option</h3>
 <p>Pass a comma-separated list to the <code>-t</code> flag:</p>
-<pre><code class="language-bash">sutairu -t "sutairu,swiss,adjuvio"
+<pre><code class="language-bash">sutairu -t "sutairu,swiss,adjuvio,academics"
 </code></pre>
 <h3 class="h3">Configuration file</h3>
 <p>You can provide themes as a comma-separated string:</p>
@@ -35,7 +43,7 @@
 
 export default {
   // ...
-  themes: "sutairu,swiss,adjuvio",
+  themes: "sutairu,swiss,adjuvio,academics",
   // ...
 };
 </code></pre>
