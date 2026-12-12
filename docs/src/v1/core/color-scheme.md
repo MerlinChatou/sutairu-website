@@ -57,7 +57,7 @@ To keep the core lightweight, Sutairu intentionally avoids localized theme overr
 ## User Preferences
 
 
-Use [@merlin-chatou/color-scheme](https://www.npmjs.com/settings/merlin-chatou/packages) to control and persist the color scheme in your app.
+Use [@merlin-chatou/color-scheme](https://www.npmjs.com/package/@merlin-chatou/color-scheme) to control and persist the color scheme in your app.
 
 ```bash
 npm i @merlin-chatou/color-scheme
