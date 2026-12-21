@@ -33,17 +33,17 @@
     </div>
     <div class="body p-3 d-grid grid-cols-[max-content_1fr] ff-mono gap-2 text-center fs-sm" bind:this={body}>
       <span class="align-cr">.w-1</span>
-      <div class="w-1 h-1rem bg-accent b-accent b-opacity-40 r-1"></div>
+      <div class="w-1 h-1rem bg-accent b-accent/40 r-1"></div>
       <span class="align-cr">.w-2</span>
-      <div class="w-2 h-1rem bg-accent b-accent b-opacity-40 r-1"></div>
+      <div class="w-2 h-1rem bg-accent b-accent/40 r-1"></div>
       <span class="align-cr">.w-4</span>
-      <div class="w-4 h-1rem bg-accent b-accent b-opacity-40 r-1"></div>
+      <div class="w-4 h-1rem bg-accent b-accent/40 r-1"></div>
       <span class="align-cr">.w-8</span>
-      <div class="w-8 h-1rem bg-accent b-accent b-opacity-40 r-1"></div>
+      <div class="w-8 h-1rem bg-accent b-accent/40 r-1"></div>
       <span class="align-cr">.w-16</span>
-      <div class="w-16 h-1rem bg-accent b-accent b-opacity-40 r-1"></div>
+      <div class="w-16 h-1rem bg-accent b-accent/40 r-1"></div>
       <span class="align-cr">.w-32 .h-12</span>
-      <div class="w-32 h-12 bg-accent b-accent b-opacity-40 r-1"></div>     
+      <div class="w-32 h-12 bg-accent b-accent/40 r-1"></div>     
     </div>
     <div class="footer text-right ws-normal">
       <button class="btn btn-primary ff-mono" data-open-modal="documentation-modal" data-documentation="layout/sizing">&lt;code&gt;</button>

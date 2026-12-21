@@ -58,7 +58,7 @@ The numeric scale is root-relative (`rem`). By default, **1 unit = 0.25rem (4px)
 <div class="mb-4">Item 1</div>
 
 <!-- Center a container horizontally with standard padding -->
-<div class="mx-auto w-half">Centered Content</div>
+<div class="mx-auto w-1/2">Centered Content</div>
 ```
 
 ## Negative and Fractional Margins

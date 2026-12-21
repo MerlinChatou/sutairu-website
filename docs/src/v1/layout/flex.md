@@ -265,7 +265,7 @@ Flex grow (`fg-`) controls how items grow to fill available space.
 
 Example:
 
-<div class="card p-3 ff-mono w-fit ta-center">
+<div class="card p-3 ff-mono w-fit text-center">
   <div class="d-flex w-md fw-wrap grow-gray hatching-gray/20 b-1 b-gray/20 gap-2 r-2">
     <div class="bg-accent text-white r-2 p-2 ar-1/1">01</div>
     <div class="grow-1 bg-accent text-white r-2 p-2">02</div>
@@ -293,7 +293,7 @@ Flex shrink (`shrink-`) controls how items shrink when space is limited.
 
 Example:
 
-<div class="card p-3 ff-mono w-fit ta-center">
+<div class="card p-3 ff-mono w-fit text-center">
   <div class="d-flex w-md fw-nowrap hatching-gray/20 b-1 b-gray/20 gap-2 r-2 ov-hidden">
     <div class="shrink-0 bg-accent text-white r-2 p-2 w-250px">01</div>
     <div class="shrink-1 bg-accent text-white r-2 p-2 w-250px">02</div>
@@ -329,7 +329,7 @@ Flex basis utilities control the initial main size of a flex item before any ava
 
 ### Example
 
-<div class="card p-3 ff-mono w-fit ta-center">
+<div class="card p-3 ff-mono w-fit text-center">
 <div class="d-flex fw-nowrap hatching-gray/20 b-1 b-gray/20 gap-2 r-2 ov-hidden">
   <div class="align-cc fb-auto bg-accent text-white r-2 p-2">Auto</div>
   <div class="align-cc fb-max bg-accent text-white r-2 p-2">Max Content</div>

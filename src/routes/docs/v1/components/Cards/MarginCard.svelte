@@ -29,7 +29,7 @@
   <div class="header" bind:this={header}><h4 class="h4">Margins</h4></div>
   <div class="body d-flex fd-col gap-2 text-center ai-center text-white" bind:this={body}>
     <div class="r-2 w-fit">
-      <div class="m-0 bg-accent p-1 w-fit h-fit b-accent b-opacity-50 r-1">m-0</div>
+      <div class="m-0 bg-accent p-1 w-fit h-fit b-accent/50 r-1">m-0</div>
     </div>
     <div class="r-2 w-fit b-1 b-accent/30 hatching-accent/30">
       <div class="m-1 bg-accent p-1 w-fit r-1">m-1</div>

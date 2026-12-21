@@ -2,18 +2,13 @@
   "_comment": "Classes used on the site that the installed Sutairu does not generate CSS for: custom hooks, child selectors styled by a component (tip-body, header, footer) or classes that never resolved. tests/sutairu-classes.test.js fails on any class missing from this list. Regenerate with: UPDATE_BASELINE=1 npm test",
   "classes": [
     "active",
-    "b-opacity-20",
-    "b-opacity-40",
-    "b-opacity-50",
     "bg-400",
     "bg-neutral",
     "body",
-    "bw-0",
     "centered",
     "dark:bg-700",
     "dynamic-icon",
     "end)",
-    "flex-1",
     "footer",
     "grid-icon-container",
     "group",
@@ -28,10 +23,6 @@
     "no-blur",
     "no-decoration",
     "outline-1",
-    "rounded",
-    "rounded-2",
-    "shadow",
-    "ta-center",
     "table",
     "tg-glow",
     "tip-body",
@@ -42,7 +33,6 @@
     "va-text-bottom",
     "valid",
     "w-2rem/3",
-    "w-half",
     "wb"
   ]
 }

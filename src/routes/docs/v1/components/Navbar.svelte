@@ -7,7 +7,7 @@
 </script>
 
 
-<nav class="pos-sticky top-0 z-sticky bg-container p-2 d-flex jc-between ai-center w-full border bw-0 bb-2">
+<nav class="pos-sticky top-0 z-sticky bg-container p-2 d-flex jc-between ai-center w-full bb-2">
   <div class="flex-x gap-2">
     <a href="/" class="logo h-fit d-flex ai-center gap-1 td-none text-title">
       

@@ -56,7 +56,7 @@ These utilities are extremely powerful when combined with the `.stack` component
 Centering content in a hero section
 
 <div class="card h-40 align-cc">
-  <div class="p-4 bg-accent/20 r-2 shadow">I am dead centered</div>
+  <div class="p-4 bg-accent/20 r-2">I am dead centered</div>
 </div>
 
 
@@ -70,7 +70,7 @@ Positioning top right
 
 
 <div class="card h-40 align-top-right">
-  <div class="p-4 bg-accent/20 r-2 shadow">Top  Right</div>
+  <div class="p-4 bg-accent/20 r-2">Top  Right</div>
 </div>
 
 

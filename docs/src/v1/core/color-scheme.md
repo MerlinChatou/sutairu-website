@@ -25,7 +25,7 @@ To shift the framework into its dark-mode variant, explicitly set the attribute 
 
 Many classes support the `dark:` prefix to apply a style **only in dark mode**.
 
-<div class="card w-fit ta-center ff-mono">
+<div class="card w-fit text-center ff-mono">
   <div class="p-3 r-2 bg-red dark:bg-green text-white">Light = red / Dark = green</div>  
 </div>
 

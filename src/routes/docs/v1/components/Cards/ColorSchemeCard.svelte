@@ -34,7 +34,7 @@
       <div class="flex-x p-4 gap-4 w-full ff-mono text-center">
         
         <div class="r-2 b-1px b-gray-150 w-full grow-1 ov-hidden">
-          <div class="bg-gray-200 rb-0 p-3 fw-bold b-gray-150 bw-0 bb-1px text-black">light</div>
+          <div class="bg-gray-200 rb-0 p-3 fw-bold b-gray-150 bb-1px text-black">light</div>
           <div class="bg-white-250 p-2 bold d-flex fd-col gap-2">
             <div class="bg-gray-100 r-2 h-16"></div>
             <button
@@ -46,7 +46,7 @@
         </div>
 
         <div class="r-2 b-black-800 b-1px w-full grow-1 ov-hidden">
-          <div class="bg-black-900 rb-0 p-3 fw-bold b-gray-800 bw-0 bb-1px text-white">dark</div>
+          <div class="bg-black-900 rb-0 p-3 fw-bold b-gray-800 bb-1px text-white">dark</div>
           <div class="bg-gray-700 p-2 bold d-flex fd-col gap-2">
             <div class="bg-gray-600 r-2 h-16"></div>
             <button

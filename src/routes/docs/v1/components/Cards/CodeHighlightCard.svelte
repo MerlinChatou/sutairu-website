@@ -80,10 +80,10 @@ for x in adj:
       <h4 class="h4">Code Highlight</h4>
     </div>
     <div class="body" bind:this={body}>
-      <pre><code class="language-js rounded-2 w-full my-0" data-code={jsCode}></code></pre>
-      <pre><code class="language-css rounded w-full mb-0" data-code={cssCode}></code></pre>
-      <pre><code class="language-html rounded w-full mb-0" data-code={htmlCode}></code></pre>
-      <pre><code class="language-python rounded w-full mb-0" data-code={ pyCode}></code></pre>
+      <pre><code class="language-js r-2 w-full my-0" data-code={jsCode}></code></pre>
+      <pre><code class="language-css r-2 w-full mb-0" data-code={cssCode}></code></pre>
+      <pre><code class="language-html r-2 w-full mb-0" data-code={htmlCode}></code></pre>
+      <pre><code class="language-python r-2 w-full mb-0" data-code={ pyCode}></code></pre>
     </div>
     <div class="footer text-right">
       <button class="btn btn-primary ff-mono" data-open-modal="documentation-modal" data-documentation="components/code-highlight">&lt;code&gt;</button>

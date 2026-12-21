@@ -72,7 +72,7 @@
         <div class="ar-1/1 bg-accent bg-400 dark:bg-700 r-2 p-2">03</div>
       </div>
 
-      <div class="d-flex fd-col jc-center gap-1 hatching-gray/30 b-gray b-opacity-20 r-2">
+      <div class="d-flex fd-col jc-center gap-1 hatching-gray/30 b-gray/20 r-2">
         <div class="ar-1/1 bg-accent bg-400 dark:bg-700 r-2 p-2">01</div>
         <div class="ar-1/1 bg-accent bg-400 dark:bg-700 r-2 p-2">02</div>
         <div class="ar-1/1 bg-accent bg-400 dark:bg-700 r-2 p-2">03</div>

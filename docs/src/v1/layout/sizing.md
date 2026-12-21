@@ -84,7 +84,7 @@ Sutairu bundles fixed rem boundaries useful for building responsive card widths,
 
 ```html
 <!-- Card layout constrained to standard container bounds -->
-<div class="max-w-md p-4 bg-white shadow">
+<div class="card max-w-md p-4">
   <h3>Card Layout Component</h3>
 </div>
 ```

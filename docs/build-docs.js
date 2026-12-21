@@ -54,7 +54,8 @@ async function buildFile(srcPath) {
     const [version, ...rest] = rel.split(path.sep);
     const slug = rest.join('/').replace(/\.md$/, '');
     manifest[version] ??= [];
-    manifest[version].push(slug);
+    // Watch mode rebuilds a page on every change: list it only once
+    if (!manifest[version].includes(slug)) manifest[version].push(slug);
     fs.writeFileSync(path.join(DIST, 'manifest.json'), JSON.stringify(manifest, null, 2));
 
     console.log('Built:', outStatic);
