@@ -54,6 +54,18 @@ See the [`sutairu` README](https://www.google.com/search?q=https://github.com/Me
 
 
 
+### Upgrading Sutairu
+
+After bumping `@merlin-chatou/sutairu`, regenerate the CSS (`npx sutairu --once`) and the docs (`node docs/build-docs.js`), update the navbar badge, then run:
+
+```bash
+npm test
+```
+
+The tests check that every version reference agrees with the installed package, that the committed CSS, themes JSON and docs pages match a fresh build, that every class the site uses still generates CSS (known exceptions are listed in `tests/fixtures/unresolved-classes.json`; rewrite that list with `UPDATE_BASELINE=1 npm test`), that every `--su-*` variable the CSS reads is defined, and that the Sutairu JavaScript APIs and icon data the site imports keep their shape.
+
+
+
 ## Contributing
 
 Contributions to the `sutairu.dev` website—such as documentation improvements, examples, or UI refinements—are welcome via pull requests on [`MerlinChatou/sutairu-website`](https://github.com/MerlinChatou/sutairu-website).
