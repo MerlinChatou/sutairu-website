@@ -1,6 +1,7 @@
 // Checks that the generated docs pages (docs/dist and static/docs) are up to
-// date with docs/src. The build script cleans and rewrites its output folders,
-// so it runs on a copy in a temporary folder.
+// date with the docs shipped in the installed Sutairu package. The build script
+// cleans and rewrites its output folders, so it runs on a copy in a temporary
+// folder.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -29,7 +30,6 @@ before(() => {
   tmp = fs.mkdtempSync(path.join(os.tmpdir(), "sutairu-website-docs-"));
   fs.mkdirSync(path.join(tmp, "docs"));
   fs.mkdirSync(path.join(tmp, "static"));
-  fs.cpSync(path.join(ROOT, "docs/src"), path.join(tmp, "docs/src"), { recursive: true });
   fs.copyFileSync(path.join(ROOT, "docs/build-docs.js"), path.join(tmp, "docs/build-docs.js"));
   fs.copyFileSync(path.join(ROOT, "package.json"), path.join(tmp, "package.json"));
   fs.symlinkSync(path.join(ROOT, "node_modules"), path.join(tmp, "node_modules"), "dir");

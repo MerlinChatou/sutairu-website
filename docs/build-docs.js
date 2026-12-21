@@ -15,10 +15,28 @@ import { copyFileSync, mkdirSync, rmSync } from 'fs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Paths relative to this script file
-const SRC = path.join(__dirname, 'src');
+// The Markdown ships in the installed Sutairu package (its docs/ folder), so
+// the pages always describe the version the site uses. The real path is used
+// so that watch mode follows an `npm link`ed checkout. SUTAIRU_DOCS can point
+// to another folder of Markdown pages.
+const PACKAGE = fs.realpathSync(path.join(__dirname, '..', 'node_modules', '@merlin-chatou', 'sutairu'));
+const SRC = process.env.SUTAIRU_DOCS ? path.resolve(process.env.SUTAIRU_DOCS) : path.join(PACKAGE, 'docs');
+// The package has no version level: add it back (/docs/v1/…) from its major version
+const { version: packageVersion } = JSON.parse(fs.readFileSync(path.join(PACKAGE, 'package.json'), 'utf-8'));
+const VERSION = `v${packageVersion.split('.')[0]}`;
+
+// Output, relative to this script file
 const DIST = path.join(__dirname, 'dist');
 const STATIC = path.join(__dirname, '..', 'static', 'docs');
+
+if (!fs.existsSync(SRC)) {
+  console.error(
+    `No docs found at ${SRC}.\n` +
+      `@merlin-chatou/sutairu ${packageVersion} does not ship them: install a version that does, ` +
+      `or link a local checkout (npm link ../sutairu).`,
+  );
+  process.exit(1);
+}
 
 const manifest = {};
 
@@ -28,7 +46,9 @@ rmSync(STATIC, { recursive: true, force: true });
 
 async function buildFile(srcPath) {
   try {
-    const rel = path.relative(SRC, srcPath);
+    // Page path inside the package (layout/flex.md), then under the version level
+    const page = path.relative(SRC, srcPath);
+    const rel = path.join(VERSION, page);
     const outDist = path.join(DIST, rel.replace(/\.md$/, '.html'));
     const outStatic = path.join(STATIC, rel.replace(/\.md$/, '.html'));
 
@@ -42,6 +62,7 @@ async function buildFile(srcPath) {
       .use(rehypeSlug)  // Add heading IDs
       .use(remarkGfm)   // For tables
       .use(remarkHeadingClasses) // For adding .hx to <hx>
+      .use(remarkNoRelativeLinks) // Pages open in a modal: no links between them yet
       .use(remarkHtml, { sanitize: false })
       .process(md);
 
@@ -51,16 +72,16 @@ async function buildFile(srcPath) {
     fs.writeFileSync(outStatic, html);
 
     // Update manifest for navigation
-    const [version, ...rest] = rel.split(path.sep);
-    const slug = rest.join('/').replace(/\.md$/, '');
-    manifest[version] ??= [];
+    const slug = page.split(path.sep).join('/').replace(/\.md$/, '');
+    manifest[VERSION] ??= [];
     // Watch mode rebuilds a page on every change: list it only once
-    if (!manifest[version].includes(slug)) manifest[version].push(slug);
+    if (!manifest[VERSION].includes(slug)) manifest[VERSION].push(slug);
     fs.writeFileSync(path.join(DIST, 'manifest.json'), JSON.stringify(manifest, null, 2));
 
     console.log('Built:', outStatic);
   } catch (err) {
     console.error('Error building', srcPath, err);
+    process.exitCode = 1;
   }
 }
 
@@ -104,5 +125,25 @@ function remarkHeadingClasses() {
     };
 
     visit(tree);
+  };
+}
+
+
+// Documentation pages are shown one at a time in DocumentationModal, which
+// cannot follow a link to another page. The package writes those links as
+// relative .md paths (../layout/flex.md): refuse them until the modal can.
+function remarkNoRelativeLinks() {
+  const isRelative = (url) => !/^([a-z][a-z0-9+.-]*:|\/|#)/i.test(url);
+  return (tree, file) => {
+    const found = [];
+    const visit = (node) => {
+      if ((node.type === 'link' || node.type === 'definition') && isRelative(node.url)) found.push(node.url);
+      if (node.type === 'html') {
+        for (const [, url] of node.value.matchAll(/href="([^"]*)"/g)) if (isRelative(url)) found.push(url);
+      }
+      node.children?.forEach(visit);
+    };
+    visit(tree);
+    if (found.length) throw new Error(`relative links are not supported yet: ${found.join(', ')}`);
   };
 }

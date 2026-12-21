@@ -87,6 +87,6 @@
 </code></pre>
 <h2 class="h2">Performance &#x26; Optimization Tips</h2>
 <ul>
-<li><strong>Hardware Acceleration:</strong> Browser-level CSS filters run on the GPU. However, animating filters like <code>.blur</code> can sometimes be resource-intensive. For smooth animations, pair them with <code>will-change: filter</code>.</li>
+<li><strong>Hardware Acceleration:</strong> Browser-level CSS filters run on the GPU. However, animating filters like <code>.blur-*</code> can sometimes be resource-intensive. For smooth animations, pair them with <code>will-change: filter</code>.</li>
 <li><strong>Combining Filters:</strong> You can safely combine these utility classes on a single element (e.g., <code>class="grayscale-90 opacity-10"</code>), but keep in mind that the browser processes them in a specific order which can slightly affect the final look compared to a single custom class.</li>
 </ul>

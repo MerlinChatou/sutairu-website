@@ -1,6 +1,6 @@
 # Sutairu Website (`sutairu.dev`)
 
-The official website and documentation source for **Sutairu** (`sutairu.dev`), a lightweight, high-performance utility CSS framework with real-time file scanning, atomic CSS generation, themes, and on-demand compiled icons.
+The official website for **Sutairu** (`sutairu.dev`), a lightweight, high-performance utility CSS framework with real-time file scanning, atomic CSS generation, themes, and on-demand compiled icons.
 
 This repository (`sutairu-website`) contains **only the website**—the core CSS compiler CLI and interactive local playground live in the main [`sutairu`](https://github.com/MerlinChatou/sutairu) repository (`@merlin-chatou/sutairu`).
 
@@ -50,7 +50,7 @@ npx sutairu
 npx sutairu-play
 ```
 
-See the [`sutairu` README](https://www.google.com/search?q=https://github.com/MerlinChatou/sutairu%23readme) for full details on `sutairu.config.js`, CLI flags (`--watch`, `--output`, `--themes`, `--safelist`, `--theme-json`, `--ext`, `--verbose`, `--label`), and theme configuration.
+See the [`sutairu` README](https://github.com/MerlinChatou/sutairu#readme) for full details on `sutairu.config.js`, CLI flags (`--watch`, `--output`, `--themes`, `--safelist`, `--theme-json`, `--ext`, `--verbose`, `--label`), and theme configuration.
 
 
 
@@ -66,11 +66,28 @@ The tests check that every version reference agrees with the installed package, 
 
 
 
+## Documentation Pages
+
+The Markdown for the documentation pages lives in the [`sutairu`](https://github.com/MerlinChatou/sutairu/tree/main/docs) repository and ships in the npm package. `docs/build-docs.js` reads it from `node_modules/@merlin-chatou/sutairu/docs` and writes one HTML page per Markdown file to `static/docs/v<major>/` and `docs/dist/v<major>/`, taking the major version from the installed package. The pages are served at `/docs/v1/<category>/<page>.html` and opened in `DocumentationModal`. The build output is committed, because the deployment only runs `vite build`.
+
+To edit the docs and see the result on the site, link your local `sutairu` checkout (cloned next to this repository) and keep the build watching:
+
+```bash
+npm link --no-save ../sutairu   # node_modules/@merlin-chatou/sutairu → ../sutairu, package.json unchanged
+npm run dev                     # dev:docs rebuilds a page each time you save it in ../sutairu/docs
+```
+
+`npm install` replaces the link with the published package again. Another option is a `"@merlin-chatou/sutairu": "file:../sutairu"` dependency, but don't commit it. `SUTAIRU_DOCS=/some/folder node docs/build-docs.js` builds from any other folder of Markdown pages.
+
+Commit doc changes in `sutairu`. Once a release ships them, update the dependency here and commit the rebuilt pages.
+
+
+
 ## Contributing
 
-Contributions to the `sutairu.dev` website—such as documentation improvements, examples, or UI refinements—are welcome via pull requests on [`MerlinChatou/sutairu-website`](https://github.com/MerlinChatou/sutairu-website).
+Contributions to the `sutairu.dev` website—such as examples or UI refinements—are welcome via pull requests on [`MerlinChatou/sutairu-website`](https://github.com/MerlinChatou/sutairu-website).
 
-* **Framework issues & features:** Open an issue or PR in [`MerlinChatou/sutairu`](https://github.com/MerlinChatou/sutairu).
+* **Framework issues & features, documentation pages:** Open an issue or PR in [`MerlinChatou/sutairu`](https://github.com/MerlinChatou/sutairu).
 * **Adding new icons:** Follow the [icon contribution guide](https://github.com/MerlinChatou/sutairu/blob/main/src/icons/README.md) in the framework repository.
 
 
