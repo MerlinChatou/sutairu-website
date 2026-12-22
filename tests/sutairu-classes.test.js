@@ -33,7 +33,7 @@ test("every class used on the site still generates CSS", async (t) => {
   const known = new Set(JSON.parse(fs.readFileSync(BASELINE, "utf8")).classes);
   const broken = unresolved.filter((cls) => !known.has(cls));
   assert.deepEqual(
-    broken.map((cls) => `${cls}  (${usage.get(cls).join(", ")})`),
+    broken.map((cls) => `${cls}  (${usage.get(cls)?.join(", ")})`),
     [],
     "these classes no longer generate any CSS (renamed or removed in Sutairu, or a typo). " +
       "Fix them, or add them to tests/fixtures/unresolved-classes.json if they are custom hooks",

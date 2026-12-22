@@ -59,6 +59,10 @@
   import VariantModifierCard from "./components/Cards/VariantModifierCard.svelte";
   import WordBreakCard from "./components/Cards/WordBreakCard.svelte";
   import WhiteSpaceCard from "./components/Cards/WhiteSpaceCard.svelte";
+  import ProseCard from "./components/Cards/ProseCard.svelte";
+  import VerticalAlignCard from "./components/Cards/VerticalAlignCard.svelte";
+  import ListStyleCard from "./components/Cards/ListStyleCard.svelte";
+  import OverflowWrapCard from "./components/Cards/OverflowWrapCard.svelte";
 
   import DocumentationModal from "./components/DocumentationModal.svelte";
   import NoSearchResult from "./components/Search/NoSearchResult.svelte";
@@ -161,12 +165,16 @@
     <TypographyCard />
     <FontSizeCard />
     <FontWeightCard />
+    <VerticalAlignCard />
     <BlockquoteCard />
+    <ProseCard />
     <TableCard />
+    <ListStyleCard />
     <AlignmentCard />
     <OverflowCard />
     <WhiteSpaceCard />
     <WordBreakCard />
+    <OverflowWrapCard />
     <DisplayCard />
     <MarginCard />
     <PaddingCard />

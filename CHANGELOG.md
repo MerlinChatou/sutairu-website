@@ -2,6 +2,12 @@
 
 Notable changes to the sutairu.dev website.
 
+## 1.6.1
+
+- Built with Sutairu 1.6.1 (it skips 1.5.0 and 1.6.0): readable `<kbd>` keys in light mode with their theme shadow, softer Academics buttons, and textareas with a themeable line height.
+- The docs cover what Sutairu added since 1.4.0: new Prose, Vertical align, List style and Overflow wrap pages, the `*:` variant, `order-*`, flex shorthands and auto-fit grids.
+- `npm test` checks that nothing breaks when the site moves to a new Sutairu version (versions, generated CSS, docs pages, classes and APIs the site uses).
+
 ## 1.4.0
 
 - The documentation pages are now built from the Markdown shipped in `@merlin-chatou/sutairu` (`node_modules/@merlin-chatou/sutairu/docs`). `docs/src` is gone, and the `/docs/v1/…` URLs are unchanged.

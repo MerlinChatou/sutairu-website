@@ -1,0 +1,160 @@
+<h1 class="h1">Vertical-Align Utilities</h1>
+<p>Vertical-align utilities move an inline, inline-block or table-cell element up or down relative to the line it sits on.</p>
+<p>They map directly to the CSS <code>vertical-align</code> property. Unlike a relative offset (<code>pos-rel</code> with <code>top-*</code>), they change the element's place in the line box, so the line grows to fit it.</p>
+<h2 class="h2">Class Reference</h2>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>CSS</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>va-baseline</code></td>
+<td><code>vertical-align: baseline;</code></td>
+<td>Default. Aligns the element's baseline with the parent's baseline.</td>
+</tr>
+<tr>
+<td><code>va-top</code></td>
+<td><code>vertical-align: top;</code></td>
+<td>Aligns the top of the element with the top of the whole line.</td>
+</tr>
+<tr>
+<td><code>va-middle</code></td>
+<td><code>vertical-align: middle;</code></td>
+<td>Aligns the middle of the element with the middle of lowercase letters.</td>
+</tr>
+<tr>
+<td><code>va-bottom</code></td>
+<td><code>vertical-align: bottom;</code></td>
+<td>Aligns the bottom of the element with the bottom of the whole line.</td>
+</tr>
+<tr>
+<td><code>va-text-top</code></td>
+<td><code>vertical-align: text-top;</code></td>
+<td>Aligns the top of the element with the top of the parent's font.</td>
+</tr>
+<tr>
+<td><code>va-text-bottom</code></td>
+<td><code>vertical-align: text-bottom;</code></td>
+<td>Aligns the bottom of the element with the bottom of the parent's font.</td>
+</tr>
+<tr>
+<td><code>va-sub</code></td>
+<td><code>vertical-align: sub;</code></td>
+<td>Lowers the baseline to the parent's subscript position.</td>
+</tr>
+<tr>
+<td><code>va-super</code></td>
+<td><code>vertical-align: super;</code></td>
+<td>Raises the baseline to the parent's superscript position.</td>
+</tr>
+<tr>
+<td><code>va-0</code></td>
+<td><code>vertical-align: 0;</code></td>
+<td>Same as <code>va-baseline</code>.</td>
+</tr>
+<tr>
+<td><code>va-&#x3C;n>&#x3C;unit></code></td>
+<td><code>vertical-align: &#x3C;n>&#x3C;unit>;</code></td>
+<td>Raises the element by a length, e.g. <code>va-0.2em</code>, <code>va-2px</code>.</td>
+</tr>
+<tr>
+<td><code>-va-&#x3C;n>&#x3C;unit></code></td>
+<td><code>vertical-align: -&#x3C;n>&#x3C;unit>;</code></td>
+<td>Lowers the element by a length, e.g. <code>-va-0.1em</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Lengths accept the same units as the spacing utilities (<code>px</code>, <code>rem</code>, <code>em</code>, <code>%</code>, <code>lh</code>, …). A number without a unit, such as <code>va-1</code>, gives no CSS: only <code>0</code> is allowed bare. Every class supports the <code>!</code> important flag (<code>!va-middle</code>) and all variants (<code>md:va-top</code>, <code>hover:va-super</code>).</p>
+<h2 class="h2">Behavior Overview</h2>
+<h3 class="h3">Keywords</h3>
+<ul>
+<li>Each keyword picks a reference line: the baseline, the middle of lowercase letters, the font's top or bottom, or the whole line's top or bottom.</li>
+<li>Use <code>va-middle</code> for icons and small images next to text.</li>
+<li><code>va-sub</code> and <code>va-super</code> give the same offset as <code>&#x3C;sub></code> and <code>&#x3C;sup></code>, without changing the font size.</li>
+</ul>
+<div class="card p-3 fs-2xl">
+<p>
+  x <span class="fs-sm bg-accent va-baseline">baseline</span>
+  <span class="fs-sm bg-accent va-top">top</span>
+  <span class="fs-sm bg-accent va-middle">middle</span>
+  <span class="fs-sm bg-accent va-bottom">bottom</span>
+  <span class="fs-sm bg-accent va-text-top">text-top</span>
+  <span class="fs-sm bg-accent va-text-bottom">text-bottom</span>
+  <span class="fs-sm bg-accent va-sub">sub</span>
+  <span class="fs-sm bg-accent va-super">super</span>
+</p>
+</div>
+<pre><code class="language-html">&#x3C;p>
+  x &#x3C;span class="va-baseline">baseline&#x3C;/span>
+  &#x3C;span class="va-top">top&#x3C;/span>
+  &#x3C;span class="va-middle">middle&#x3C;/span>
+  &#x3C;span class="va-bottom">bottom&#x3C;/span>
+  &#x3C;span class="va-text-top">text-top&#x3C;/span>
+  &#x3C;span class="va-text-bottom">text-bottom&#x3C;/span>
+  &#x3C;span class="va-sub">sub&#x3C;/span>
+  &#x3C;span class="va-super">super&#x3C;/span>
+&#x3C;/p>
+</code></pre>
+<hr>
+<h3 class="h3">Lengths</h3>
+<ul>
+<li>A positive length raises the element; a negative one (<code>-va-*</code>) lowers it.</li>
+<li>Use <code>em</code> so the offset follows the font size.</li>
+<li>A percentage is relative to the element's own <code>line-height</code>.</li>
+</ul>
+<div class="card p-3">
+<p>
+  Text <span class="bg-accent va-0.5em">va-0.5em</span>
+  <span class="bg-accent va-0">va-0</span>
+  <span class="bg-accent -va-0.5em">-va-0.5em</span>
+</p>
+</div>
+<pre><code class="language-html">&#x3C;p>
+  Text &#x3C;span class="va-0.5em">va-0.5em&#x3C;/span>
+  &#x3C;span class="va-0">va-0&#x3C;/span>
+  &#x3C;span class="-va-0.5em">-va-0.5em&#x3C;/span>
+&#x3C;/p>
+</code></pre>
+<hr>
+<h3 class="h3">A glyph next to text</h3>
+<ul>
+<li>Glyphs such as ▲ and ▼ sit on the baseline and can look too low or too high beside the label.</li>
+<li>A small length nudges the glyph alone, and the line height adapts.</li>
+</ul>
+<div class="card p-3 d-flex gap-2">
+<button class="btn btn-secondary">Details <span>▼</span></button>
+<button class="btn btn-secondary">Details <span class="va-0.1em">▲</span></button>
+<button class="btn btn-secondary">Details <span class="-va-0.05em">▼</span></button>
+</div>
+<pre><code class="language-html">&#x3C;!-- Baseline (default) -->
+&#x3C;button class="btn btn-secondary">Details &#x3C;span>▼&#x3C;/span>&#x3C;/button>
+
+&#x3C;!-- Nudged up and down -->
+&#x3C;button class="btn btn-secondary">Details &#x3C;span class="va-0.1em">▲&#x3C;/span>&#x3C;/button>
+&#x3C;button class="btn btn-secondary">Details &#x3C;span class="-va-0.05em">▼&#x3C;/span>&#x3C;/button>
+</code></pre>
+<hr>
+<h3 class="h3">Table cells</h3>
+<ul>
+<li>On a table cell, <code>va-top</code>, <code>va-middle</code> and <code>va-bottom</code> place the content inside the cell.</li>
+</ul>
+<div class="card p-3">
+<table>
+  <tr>
+    <td class="ws-pre">Line 1
+Line 2
+Line 3</td>
+    <td class="va-top">top</td>
+    <td class="va-middle">middle</td>
+    <td class="va-bottom">bottom</td>
+  </tr>
+</table>
+</div>
+<pre><code class="language-html">&#x3C;td class="va-top">top&#x3C;/td>
+&#x3C;td class="va-middle">middle&#x3C;/td>
+&#x3C;td class="va-bottom">bottom&#x3C;/td>
+</code></pre>

@@ -16,6 +16,7 @@
     "components/input",
     "components/loader",
     "components/modal",
+    "components/prose",
     "components/tooltip",
     "core/color-scheme",
     "core/table",
@@ -46,8 +47,11 @@
     "typography/font-size",
     "typography/font-weight",
     "typography/heading",
+    "typography/list-style",
+    "typography/overflow-wrap",
     "typography/text-color",
     "typography/typography",
+    "typography/vertical-align",
     "typography/white-space",
     "typography/word-break"
   ]

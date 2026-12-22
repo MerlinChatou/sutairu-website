@@ -2,11 +2,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { createRequire } from "node:module";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-
-const require = createRequire(path.join(ROOT, "package.json"));
 
 /** Root folder of the installed @merlin-chatou/sutairu package. */
 export const SUTAIRU_DIR = path.join(ROOT, "node_modules", "@merlin-chatou", "sutairu");
@@ -21,11 +18,6 @@ export const sutairuPackage = () => readJson(path.join(SUTAIRU_DIR, "package.jso
 export async function sutairuConfig() {
   const mod = await import(pathToFileURL(path.join(ROOT, "sutairu.config.js")).href);
   return mod.default;
-}
-
-/** Imports a module from inside the Sutairu package, past its `exports` map. */
-export function importSutairuInternal(relPath) {
-  return import(pathToFileURL(path.join(SUTAIRU_DIR, relPath)).href);
 }
 
 export const compileCSS = async () => (await import("@merlin-chatou/sutairu/compiler")).compileCSS;
@@ -50,25 +42,32 @@ export function listScannedFiles(config) {
   return files.sort();
 }
 
+// Class attributes as the site writes them: class="…", className="…",
+// class={'…'} and Svelte's class:name directive. Since 1.6.0 Sutairu's own
+// scanner keeps every token of a file (unknown ones simply generate no CSS),
+// so it cannot tell which strings the site means as classes.
+const CLASS_ATTR = /(?:class|className)=["']([^"']+)["']|(?:class|className)=\{[`'"]([^`'"]+)[`'"]\}|class:([a-zA-Z0-9](?:[a-zA-Z0-9_:-]*[a-zA-Z0-9])?)/g;
+
 /**
- * Every class name Sutairu extracts from the site, mapped to the files using it.
- * Uses Sutairu's own scanner so the list matches what goes into the CSS.
+ * Every class name the site writes in a class attribute, mapped to the files
+ * using it.
  * @returns {Promise<Map<string, string[]>>}
  */
 export async function scanSiteClasses() {
   const config = await sutairuConfig();
-  const { scanFile, fileClassMap, resetFileClassMap } = await importSutairuInternal("src/processor.js");
-  resetFileClassMap();
-  for (const file of listScannedFiles(config)) scanFile(file);
   const usage = new Map();
-  for (const [file, classes] of fileClassMap) {
+  for (const file of listScannedFiles(config)) {
+    const content = fs.readFileSync(file, "utf8");
+    const classes = new Set();
+    for (const m of content.matchAll(CLASS_ATTR)) {
+      for (const cls of (m[1] || m[2] || m[3]).split(/\s+/)) {
+        if (cls.length > 1) classes.add(cls);
+      }
+    }
     for (const cls of classes) {
       if (!usage.has(cls)) usage.set(cls, []);
       usage.get(cls).push(path.relative(ROOT, file));
     }
   }
-  resetFileClassMap();
   return usage;
 }
-
-export { require };

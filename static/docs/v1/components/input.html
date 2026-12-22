@@ -49,6 +49,15 @@
   &#x3C;textarea class="input" id="exampleInputTextarea" rows="5" placeholder="Comments">&#x3C;/textarea>
 &#x3C;/div>
 </code></pre>
+<h2 class="h2">Textarea Line Spacing</h2>
+<p>Every <code>textarea</code> uses the <code>--su-input-textarea-lh</code> line height, which defaults to the theme's body line height (<code>--su-lh-base</code>, 1.5). Set it per theme, or on a single field, to change the space between lines:</p>
+<pre><code class="language-css">[data-theme="academics"] {
+  --su-input-textarea-lh: 1.7;
+}
+</code></pre>
+<pre><code class="language-html">&#x3C;textarea class="input" rows="5" style="--su-input-textarea-lh: 2">&#x3C;/textarea>
+</code></pre>
+<p>An <code>lh-*</code> utility on the field (<code>lh-lg</code>) also overrides it.</p>
 <h2 class="h2">Form Selectors</h2>
 <p>Adding the standard native <code>&#x3C;select></code> element alongside the utility applies an automated custom background mask layout:</p>
 <ul>

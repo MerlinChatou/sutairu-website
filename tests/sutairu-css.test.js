@@ -15,7 +15,6 @@ import { ROOT, SUTAIRU_DIR, readJson, readText, sutairuConfig, sutairuPackage } 
 const KNOWN_UNDEFINED = new Set([
   "--su-btn-link-outline-focus-visible",
   "--su-btn-shadow",
-  "--su-kbd-shadow",
 ]);
 
 const THEME_FILES = ["core", "button", "input", "modal", "card", "code", "tooltip", "typography"];

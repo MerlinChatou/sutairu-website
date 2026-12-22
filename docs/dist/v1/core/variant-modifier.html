@@ -270,6 +270,39 @@
   ...
 &#x3C;/div>
 </code></pre>
+<h3 class="h3">All children</h3>
+<p>The <code>*:</code> prefix applies a utility to every direct child of the container.</p>
+<table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>CSS Combined Target</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*:</code></td>
+<td><code>:where(.parent) > *</code></td>
+<td>Styles every direct child of this container.</td>
+</tr>
+</tbody>
+</table>
+<p>The rule has zero specificity, so a class on a child always wins: <code>&#x3C;li class="mb-0"></code> keeps its own margin. Put <code>dark:</code> after the prefix (<code>*:dark:text-white</code>) for the same behavior in dark mode.</p>
+<h4 class="h4">Example</h4>
+<div class="card p-2 w-fit">
+  <ul class="list-none p-0 *:p-2 *:r-2 *:bg-accent *:text-white *:mb-1">
+    <li>Item 1</li>
+    <li>Item 2</li>
+    <li class="bg-green">Item 3</li>
+  </ul>
+</div>
+<pre><code class="language-html">&#x3C;ul class="*:p-2 *:bg-accent *:text-white *:mb-1">
+  &#x3C;li>Item 1&#x3C;/li>
+  &#x3C;li>Item 2&#x3C;/li>
+  &#x3C;li class="bg-green">Item 3&#x3C;/li>
+&#x3C;/ul>
+</code></pre>
 <h2 class="h2">Theme Settings</h2>
 <p>Handle accessibility considerations or user configuration choices cleanly via global theme flags.</p>
 <p>Sutairu uses a <strong>light-first</strong> approach. Base utilities target light mode by default, while variants override styles for dark mode when active.</p>

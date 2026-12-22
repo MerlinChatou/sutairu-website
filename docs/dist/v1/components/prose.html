@@ -1,0 +1,110 @@
+<h1 class="h1">Prose</h1>
+<p><code>.prose</code> styles HTML you don't write by hand, such as Markdown output, CMS fields or sanitized HTML. One class on the parent gives its paragraphs, lists, images, figures, code blocks, blockquotes, tables and rules a consistent vertical rhythm.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Font size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>prose</code></td>
+<td><code>1rem</code></td>
+</tr>
+<tr>
+<td><code>prose-sm</code></td>
+<td><code>0.875rem</code></td>
+</tr>
+<tr>
+<td><code>prose-lg</code></td>
+<td><code>1.125rem</code></td>
+</tr>
+<tr>
+<td><code>prose-xl</code></td>
+<td><code>1.25rem</code></td>
+</tr>
+</tbody>
+</table>
+<p>The size classes go next to <code>prose</code> and scale the spacing with the text. They work with variants: <code>prose prose-sm md:prose-lg</code>.</p>
+<p>Example:</p>
+<div class="card p-3 max-w-md">
+  <div class="prose">
+    <p>Sutairu writes only the CSS your classes need.</p>
+    <ul>
+      <li>Utilities</li>
+      <li>Components</li>
+      <li>Icons</li>
+    </ul>
+    <blockquote><p>No build step, no configuration.</p></blockquote>
+    <p>Add <code>prose</code> to the parent and the content is styled.</p>
+  </div>
+</div>
+<pre><code class="language-html">&#x3C;article class="prose md:prose-lg">
+  &#x3C;!-- generated HTML -->
+&#x3C;/article>
+</code></pre>
+<h2 class="h2">Opting out</h2>
+<p>Add <code>not-prose</code> to a block inside <code>.prose</code> to leave it and everything in it unstyled.</p>
+<div class="card p-3 max-w-md">
+  <div class="prose">
+    <p>Styled paragraph.</p>
+    <div class="not-prose">
+      <ul>
+        <li>This list keeps the page's own styles.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<pre><code class="language-html">&#x3C;div class="prose">
+  &#x3C;p>Styled paragraph.&#x3C;/p>
+  &#x3C;div class="not-prose">
+    &#x3C;ul>&#x3C;li>Left alone&#x3C;/li>&#x3C;/ul>
+  &#x3C;/div>
+&#x3C;/div>
+</code></pre>
+<h2 class="h2">Overriding</h2>
+<p>Prose rules sit in <code>@layer components</code>, so a utility on a child always wins: <code>&#x3C;p class="mb-0"></code> removes that paragraph's margin.</p>
+<p>The values are CSS variables. Each theme can set them, and you can set them on any parent:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--su-prose-fs</code></td>
+<td><code>1rem</code></td>
+</tr>
+<tr>
+<td><code>--su-prose-lh</code></td>
+<td><code>var(--su-lh-base)</code></td>
+</tr>
+<tr>
+<td><code>--su-prose-gap</code></td>
+<td><code>1em</code></td>
+</tr>
+<tr>
+<td><code>--su-prose-hr-gap</code></td>
+<td><code>2em</code></td>
+</tr>
+<tr>
+<td><code>--su-prose-list-indent</code></td>
+<td><code>1.5em</code></td>
+</tr>
+<tr>
+<td><code>--su-prose-list-gap</code></td>
+<td><code>0.25em</code></td>
+</tr>
+<tr>
+<td><code>--su-prose-img-radius</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>--su-prose-caption-color</code></td>
+<td>body color at 75% opacity</td>
+</tr>
+</tbody>
+</table>

@@ -375,7 +375,100 @@
   &#x3C;div class="shrink-0">03&#x3C;/div>
 &#x3C;/div>
 </code></pre>
+<h2 class="h2">Order</h2>
+<p>Order (<code>order-</code>) controls the visual order of flex and grid items.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>CSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>order-1</code></td>
+<td><code>order: 1</code></td>
+</tr>
+<tr>
+<td><code>-order-1</code></td>
+<td><code>order: -1</code></td>
+</tr>
+<tr>
+<td><code>order-first</code></td>
+<td><code>order: -9999</code></td>
+</tr>
+<tr>
+<td><code>order-last</code></td>
+<td><code>order: 9999</code></td>
+</tr>
+<tr>
+<td><code>order-none</code></td>
+<td><code>order: 0</code></td>
+</tr>
+</tbody>
+</table>
+<p>Example:</p>
+<div class="card p-3 ff-mono w-fit text-center">
+  <div class="d-flex w-md hatching-gray/20 b-1 b-gray/20 gap-2 r-2">
+    <div class="order-last bg-accent text-white r-2 p-2">01</div>
+    <div class="bg-accent text-white r-2 p-2">02</div>
+    <div class="order-first bg-accent text-white r-2 p-2">03</div>
+  </div>
+</div>
+<pre><code class="language-html">&#x3C;div class="d-flex">
+  &#x3C;div class="order-last">01&#x3C;/div>
+  &#x3C;div>02&#x3C;/div>
+  &#x3C;div class="order-first">03&#x3C;/div>
+&#x3C;/div>
+</code></pre>
 <h2 class="h2">Flex shorthand</h2>
+<p>Flex shorthand (<code>flex-</code>) sets how an item grows and shrinks in one class.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>CSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>flex-1</code></td>
+<td><code>flex: 1 1 0%</code></td>
+</tr>
+<tr>
+<td><code>flex-2</code></td>
+<td><code>flex: 2 1 0%</code></td>
+</tr>
+<tr>
+<td><code>flex-auto</code></td>
+<td><code>flex: 1 1 auto</code></td>
+</tr>
+<tr>
+<td><code>flex-initial</code></td>
+<td><code>flex: 0 1 auto</code></td>
+</tr>
+<tr>
+<td><code>flex-none</code></td>
+<td><code>flex: none</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>flex-&#x3C;n></code> items share the space in proportion to <code>&#x3C;n></code>, whatever their content. <code>flex-auto</code> items grow from their content size.</p>
+<p>Example:</p>
+<div class="card p-3 ff-mono w-fit text-center">
+  <div class="d-flex w-md hatching-gray/20 b-1 b-gray/20 gap-2 r-2">
+    <div class="flex-none bg-accent text-white r-2 p-2">none</div>
+    <div class="flex-1 bg-accent text-white r-2 p-2">1</div>
+    <div class="flex-2 bg-accent text-white r-2 p-2">2</div>
+  </div>
+</div>
+<pre><code class="language-html">&#x3C;div class="d-flex">
+  &#x3C;div class="flex-none">none&#x3C;/div>
+  &#x3C;div class="flex-1">1&#x3C;/div>
+  &#x3C;div class="flex-2">2&#x3C;/div>
+&#x3C;/div>
+</code></pre>
+<h2 class="h2">Flex basis</h2>
 <p>Flex basis utilities control the initial main size of a flex item before any available space is distributed according to <code>flex-grow</code> and <code>flex-shrink</code>.</p>
 <table>
 <thead>

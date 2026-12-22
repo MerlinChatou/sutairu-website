@@ -1,0 +1,43 @@
+<h1 class="h1">Overflow Wrap</h1>
+<p>Overflow wrap utilities let long unbroken strings, such as URLs, file names or hashes, wrap instead of overflowing their container.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>CSS</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ow-normal</code></td>
+<td><code>overflow-wrap: normal;</code></td>
+<td>Breaks lines only at normal word boundaries.</td>
+</tr>
+<tr>
+<td><code>ow-break</code></td>
+<td><code>overflow-wrap: break-word;</code></td>
+<td>Breaks a word only when it would overflow.</td>
+</tr>
+<tr>
+<td><code>ow-anywhere</code></td>
+<td><code>overflow-wrap: anywhere;</code></td>
+<td>Same as <code>ow-break</code>, and also lets a flex or grid item shrink below its longest word.</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>ow-anywhere</code> when the text sits in a flex or grid item that should not grow to fit it.</p>
+<h2 class="h2">Usage</h2>
+<div class="card max-w-xs p-3 d-flex fd-col gap-3">
+  <div class="b-1 b-gray/20 p-2 r-2">
+    <code class="fs-xs fw-bold">ow-normal</code>
+    <p class="ow-normal fs-sm mt-1">https://example.com/very-long-unbroken-string-that-will-overflow</p>
+  </div>
+  <div class="b-1 b-gray/20 p-2 r-2">
+    <code class="fs-xs fw-bold">ow-break</code>
+    <p class="ow-break fs-sm mt-1">https://example.com/very-long-unbroken-string-that-will-overflow</p>
+  </div>
+</div>
+<pre><code class="language-html">&#x3C;p class="ow-normal">https://example.com/very-long-unbroken-string-that-will-overflow&#x3C;/p>
+&#x3C;p class="ow-break">https://example.com/very-long-unbroken-string-that-will-overflow&#x3C;/p>
+</code></pre>

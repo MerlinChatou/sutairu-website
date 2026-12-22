@@ -1,0 +1,47 @@
+<h1 class="h1">List Style</h1>
+<p>List style utilities control the marker and its position on list items.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>CSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>list-none</code></td>
+<td><code>list-style-type: none</code></td>
+</tr>
+<tr>
+<td><code>list-disc</code></td>
+<td><code>list-style-type: disc</code></td>
+</tr>
+<tr>
+<td><code>list-decimal</code></td>
+<td><code>list-style-type: decimal</code></td>
+</tr>
+<tr>
+<td><code>list-inside</code></td>
+<td><code>list-style-position: inside</code></td>
+</tr>
+<tr>
+<td><code>list-outside</code></td>
+<td><code>list-style-position: outside</code></td>
+</tr>
+</tbody>
+</table>
+<p>Example:</p>
+<div class="card p-3 w-fit d-flex gap-4">
+  <ul class="list-disc pl-4">
+    <li>Disc</li>
+    <li>Outside</li>
+  </ul>
+  <ol class="list-decimal list-inside">
+    <li>Decimal</li>
+    <li>Inside</li>
+  </ol>
+</div>
+<pre><code class="language-html">&#x3C;ul class="list-disc">...&#x3C;/ul>
+&#x3C;ol class="list-decimal list-inside">...&#x3C;/ol>
+</code></pre>
+<p>Safari stops announcing a list to screen readers when its markers are hidden. Add <code>role="list"</code> to a <code>&#x3C;ul class="list-none"></code> to keep it announced.</p>

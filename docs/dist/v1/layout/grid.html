@@ -101,6 +101,40 @@
   &#x3C;div>Item 5&#x3C;/div>
 &#x3C;/div>
 </code></pre>
+<h3 class="h3">Responsive columns</h3>
+<p><code>grid-fit-&#x3C;size></code> and <code>grid-fill-&#x3C;size></code> create as many columns as fit, each at least <code>&#x3C;size></code> wide, with no breakpoint. A number without a unit is in pixels, and a column never gets wider than the grid.</p>
+<table>
+<thead>
+<tr>
+<th>Utility</th>
+<th>Generated CSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grid-fit-16rem</code></td>
+<td><code>grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));</code></td>
+</tr>
+<tr>
+<td><code>grid-fill-240</code></td>
+<td><code>grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));</code></td>
+</tr>
+</tbody>
+</table>
+<p>With <code>grid-fit-</code>, items stretch to fill the row. With <code>grid-fill-</code>, items keep their size and the row may end with empty space.</p>
+<div class="card p-2 w-md">
+  <div class="grid-y grid-fit-8rem gap-2 text-white text-center">
+    <div class="bg-accent p-2 r-2">Item 1</div>
+    <div class="bg-accent p-2 r-2">Item 2</div>
+    <div class="bg-accent p-2 r-2">Item 3</div>
+  </div>
+</div>
+<pre><code class="language-html">&#x3C;div class="grid-y grid-fit-8rem">
+  &#x3C;div>Item 1&#x3C;/div>
+  &#x3C;div>Item 2&#x3C;/div>
+  &#x3C;div>Item 3&#x3C;/div>
+&#x3C;/div>
+</code></pre>
 <h3 class="h3">Rows</h3>
 <ul>
 <li><strong>Numeric:</strong> <code>grid-rows-{number}</code> creates equal-height rows.</li>
