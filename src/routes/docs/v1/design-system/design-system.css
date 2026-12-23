@@ -1,0 +1,184 @@
+/*
+ * Styles of the Design system page that Sutairu utilities cannot express.
+ *
+ * 1. Swatches of theme colours that have no bg-* utility.
+ * 2. Pinned interaction states.
+ */
+
+/* 1. Swatches ------------------------------------------------------------ */
+
+.ds-swatch-border {
+  background-color: var(--su-border);
+}
+.ds-swatch-link {
+  background-color: var(--su-link-color);
+}
+.ds-swatch-link-hover {
+  background-color: var(--su-link-color-hover);
+}
+
+/* 2. Pinned interaction states -------------------------------------------
+ *
+ * A spec board shows hover and focus side by side with the resting state,
+ * which pseudo-classes cannot do. These rules copy the declarations Sutairu
+ * applies on :hover and :focus-visible (rules/components/button.js,
+ * btn-outline.js, input.js, tooltip.js) onto marker classes, reading the same
+ * theme variables, so the pinned states always match the real ones.
+ * Active uses Sutairu's own .selected class, disabled the disabled attribute.
+ */
+
+.ds-pin-hover:is(.btn-primary, .btn-primary-outline) {
+  background-color: var(--su-btn-primary-bg-hover);
+  color: var(--su-btn-primary-text-hover);
+  border-color: var(--su-btn-primary-border-hover);
+  outline: var(--su-btn-primary-outline-hover);
+}
+.ds-pin-focus.btn-primary {
+  background-color: var(--su-btn-primary-bg-focus-visible);
+  color: var(--su-btn-primary-text-focus-visible);
+  border-color: var(--su-btn-primary-border-focus-visible);
+  outline: var(--su-btn-primary-outline-focus-visible);
+}
+.ds-pin-focus.btn-primary-outline {
+  outline: var(--su-btn-primary-outline-focus-visible);
+}
+
+.ds-pin-hover:is(.btn-secondary, .btn-secondary-outline) {
+  background-color: var(--su-btn-secondary-bg-hover);
+  color: var(--su-btn-secondary-text-hover);
+  border-color: var(--su-btn-secondary-border-hover);
+  outline: var(--su-btn-secondary-outline-hover);
+}
+.ds-pin-focus.btn-secondary {
+  background-color: var(--su-btn-secondary-bg-focus-visible);
+  color: var(--su-btn-secondary-text-focus-visible);
+  border-color: var(--su-btn-secondary-border-focus-visible);
+  outline: var(--su-btn-secondary-outline-focus-visible);
+}
+.ds-pin-focus.btn-secondary-outline {
+  outline: var(--su-btn-secondary-outline-focus-visible);
+}
+
+.ds-pin-hover:is(.btn-success, .btn-success-outline) {
+  background-color: var(--su-btn-success-bg-hover);
+  color: var(--su-btn-success-text-hover);
+  border-color: var(--su-btn-success-border-hover);
+  outline: var(--su-btn-success-outline-hover);
+}
+.ds-pin-focus.btn-success {
+  background-color: var(--su-btn-success-bg-focus-visible);
+  color: var(--su-btn-success-text-focus-visible);
+  border-color: var(--su-btn-success-border-focus-visible);
+  outline: var(--su-btn-success-outline-focus-visible);
+}
+.ds-pin-focus.btn-success-outline {
+  outline: var(--su-btn-success-outline-focus-visible);
+}
+
+.ds-pin-hover:is(.btn-danger, .btn-danger-outline) {
+  background-color: var(--su-btn-danger-bg-hover);
+  color: var(--su-btn-danger-text-hover);
+  border-color: var(--su-btn-danger-border-hover);
+  outline: var(--su-btn-danger-outline-hover);
+}
+.ds-pin-focus.btn-danger {
+  background-color: var(--su-btn-danger-bg-focus-visible);
+  color: var(--su-btn-danger-text-focus-visible);
+  border-color: var(--su-btn-danger-border-focus-visible);
+  outline: var(--su-btn-danger-outline-focus-visible);
+}
+.ds-pin-focus.btn-danger-outline {
+  outline: var(--su-btn-danger-outline-focus-visible);
+}
+
+.ds-pin-hover:is(.btn-warning, .btn-warning-outline) {
+  background-color: var(--su-btn-warning-bg-hover);
+  color: var(--su-btn-warning-text-hover);
+  border-color: var(--su-btn-warning-border-hover);
+  outline: var(--su-btn-warning-outline-hover);
+}
+.ds-pin-focus.btn-warning {
+  background-color: var(--su-btn-warning-bg-focus-visible);
+  color: var(--su-btn-warning-text-focus-visible);
+  border-color: var(--su-btn-warning-border-focus-visible);
+  outline: var(--su-btn-warning-outline-focus-visible);
+}
+.ds-pin-focus.btn-warning-outline {
+  outline: var(--su-btn-warning-outline-focus-visible);
+}
+
+.ds-pin-hover:is(.btn-info, .btn-info-outline) {
+  background-color: var(--su-btn-info-bg-hover);
+  color: var(--su-btn-info-text-hover);
+  border-color: var(--su-btn-info-border-hover);
+  outline: var(--su-btn-info-outline-hover);
+}
+.ds-pin-focus.btn-info {
+  background-color: var(--su-btn-info-bg-focus-visible);
+  color: var(--su-btn-info-text-focus-visible);
+  border-color: var(--su-btn-info-border-focus-visible);
+  outline: var(--su-btn-info-outline-focus-visible);
+}
+.ds-pin-focus.btn-info-outline {
+  outline: var(--su-btn-info-outline-focus-visible);
+}
+
+.ds-pin-hover:is(.btn-neutral, .btn-neutral-outline) {
+  background-color: var(--su-btn-neutral-bg-hover);
+  color: var(--su-btn-neutral-text-hover);
+  border-color: var(--su-btn-neutral-border-hover);
+  outline: var(--su-btn-neutral-outline-hover);
+}
+.ds-pin-focus.btn-neutral {
+  background-color: var(--su-btn-neutral-bg-focus-visible);
+  color: var(--su-btn-neutral-text-focus-visible);
+  border-color: var(--su-btn-neutral-border-focus-visible);
+  outline: var(--su-btn-neutral-outline-focus-visible);
+}
+.ds-pin-focus.btn-neutral-outline {
+  outline: var(--su-btn-neutral-outline-focus-visible);
+}
+
+.ds-pin-hover:is(.btn-dark, .btn-dark-outline) {
+  background-color: var(--su-btn-dark-bg-hover);
+  color: var(--su-btn-dark-text-hover);
+  border-color: var(--su-btn-dark-border-hover);
+  outline: var(--su-btn-dark-outline-hover);
+}
+.ds-pin-focus.btn-dark {
+  background-color: var(--su-btn-dark-bg-focus-visible);
+  color: var(--su-btn-dark-text-focus-visible);
+  border-color: var(--su-btn-dark-border-focus-visible);
+  outline: var(--su-btn-dark-outline-focus-visible);
+}
+.ds-pin-focus.btn-dark-outline {
+  outline: var(--su-btn-dark-outline-focus-visible);
+}
+
+.ds-pin-hover.btn-link {
+  color: var(--su-link-color-hover);
+}
+
+.ds-pin-focus.input {
+  border-color: var(--su-input-border-focus-visible);
+  outline: var(--su-input-ol-width-focus-visible) solid var(--su-input-ol-focus-visible);
+  outline-offset: 1px;
+}
+.ds-pin-focus.input.valid {
+  border-color: var(--su-input-border-valid-focus-visible);
+  outline-color: var(--su-input-ol-valid-focus-visible);
+}
+.ds-pin-focus.input.invalid {
+  border-color: var(--su-input-border-invalid-focus-visible);
+  outline-color: var(--su-input-ol-invalid-focus-visible);
+}
+
+/* Tooltip shown open, in the flow of the board instead of anchored */
+.ds-pin-open > .tip-body {
+  position: static;
+  display: block;
+  width: fit-content;
+  margin: 0;
+  opacity: var(--su-tip-opacity);
+  visibility: visible;
+}
