@@ -4,6 +4,7 @@
 -->
 <script>
   import copy from "clipboard-copy";
+  import hljs from "highlight.js";
   import { buildDesignMd, buildTokensJson } from "../../lib/designSystem/spec.js";
 
   /** @type {{ m: import("../../lib/designSystem/spec.js").Measured | null, version: string }} */
@@ -13,6 +14,19 @@
   let copied = $state(false);
 
   const text = $derived(m ? (format === "md" ? buildDesignMd(m, version) : buildTokensJson(m)) : "");
+  const highlighted = $derived(format === "md" ? highlightDesignMd(text) : hljs.highlight(text, { language: "json" }).value);
+
+  /**
+   * hljs's Markdown grammar leaves front matter plain: highlight it as YAML.
+   * @param {string} md
+   */
+  function highlightDesignMd(md) {
+    const match = md.match(/^---\n([\s\S]*?\n)---\n/);
+    if (!match) return hljs.highlight(md, { language: "markdown" }).value;
+    const yaml = hljs.highlight(match[1], { language: "yaml" }).value;
+    const rest = hljs.highlight(md.slice(match[0].length), { language: "markdown" }).value;
+    return `---\n${yaml}---\n${rest}`;
+  }
   const fileName = $derived(m ? `${format === "md" ? "DESIGN" : `sutairu-${m.theme}-${m.scheme}`}.${format === "md" ? "md" : "json"}` : "");
 
   async function copyText() {
@@ -61,7 +75,7 @@
           </button>
         </div>
       </div>
-      <pre class="my-0 max-h-50vh ov-auto fs-xs"><code>{text}</code></pre>
+      <pre class="my-0 max-h-50vh ov-auto fs-xs"><code class="language-{format === 'md' ? 'markdown' : 'json'}">{@html highlighted}</code></pre>
     </div>
   </div>
 </div>

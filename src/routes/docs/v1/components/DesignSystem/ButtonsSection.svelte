@@ -32,23 +32,23 @@
 {#each kinds as kind (kind.key)}
   <h3 class="h4 mt-0 mb-1">{kind.title}</h3>
   <p class="text-body mt-0 mb-5 max-w-lg">{kind.note}</p>
-  <div class="bg-container border r-4 ov-x-auto mb-12">
+  <div class="ov-x-auto mb-12">
     <table class="m-0 w-full min-w-40rem">
       <thead>
         <tr>
-          <th class="text-left fs-xs ff-mono tt-upper ls-md text-body fw-semibold">Variant</th>
+          <th class="text-left fs-xs ff-mono tt-upper ls-md text-body fw-semibold pl-0">Variant</th>
           {#each BUTTON_STATES as state (state)}
             <th class="text-center fs-xs ff-mono tt-upper ls-md text-body fw-semibold">{state}</th>
           {/each}
           {#if kind.key === "solid"}
-            <th class="text-right fs-xs ff-mono tt-upper ls-md text-body fw-semibold">Fill / text</th>
+            <th class="text-right fs-xs ff-mono tt-upper ls-md text-body fw-semibold pr-0">Fill / text</th>
           {/if}
         </tr>
       </thead>
       <tbody>
         {#each VARIANTS as v (v.key)}
           <tr>
-            <td class="fw-semibold text-title fs-sm">{capitalize(v.key)}</td>
+            <td class="fw-semibold text-title fs-sm pl-0">{capitalize(v.key)}</td>
             {#each BUTTON_STATES as state (state)}
               <td class="text-center">
                 <button
@@ -60,7 +60,7 @@
               </td>
             {/each}
             {#if kind.key === "solid"}
-              <td class="text-right ff-mono fs-xs text-body text-nowrap">
+              <td class="text-right ff-mono fs-xs text-body text-nowrap pr-0">
                 {hex(m?.colors[`btn-${v.key}-bg`])} / {hex(m?.colors[`btn-${v.key}-text`])}
               </td>
             {/if}
@@ -71,8 +71,8 @@
   </div>
 {/each}
 
-<div class="d-grid md:grid-cols-3 gap-6">
-  <div class="bg-container border r-4 p-6 flex-y gap-4">
+<div class="d-grid md:grid-cols-3 gap-x-10 gap-y-8">
+  <div class="flex-y gap-4 bt-1 pt-4">
     <h3 class="h5 my-0">Sizes</h3>
     <div class="flex-x fw-wrap ai-center gap-3">
       <button type="button" class="btn btn-primary fs-xs">Small</button>
@@ -81,7 +81,7 @@
     </div>
     <p class="fs-sm text-body my-0">Buttons scale with font size (<code>fs-xs</code>, <code>fs-lg</code>). Padding {px(m?.padding.button.y)} × {px(m?.padding.button.x)}.</p>
   </div>
-  <div class="bg-container border r-4 p-6 flex-y gap-4">
+  <div class="flex-y gap-4 bt-1 pt-4">
     <h3 class="h5 my-0">With icons</h3>
     <div class="flex-x fw-wrap ai-center gap-3">
       <button type="button" class="btn btn-primary gap-2"><i class="icon i-plus"></i>New project</button>
@@ -90,7 +90,7 @@
     </div>
     <p class="fs-sm text-body my-0">Icons inherit the text colour; icon-only buttons need an accessible label.</p>
   </div>
-  <div class="bg-container border r-4 p-6 flex-y gap-4">
+  <div class="flex-y gap-4 bt-1 pt-4">
     <h3 class="h5 my-0">Links &amp; close</h3>
     <div class="flex-x fw-wrap ai-center gap-3">
       <button type="button" class="btn btn-link">Link button</button>

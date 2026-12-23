@@ -1,6 +1,6 @@
 <!--
-  Colour: the semantic roles in both colour schemes, with text contrast,
-  then the base palette and the accent's tonal scale.
+  Colour: the semantic roles in both colour schemes, text contrast, the
+  accent's tonal scale and the base palette.
 -->
 <script>
   import ColorSwatch from "./ColorSwatch.svelte";
@@ -71,20 +71,20 @@
 <p class="text-body mt-0 mb-5 max-w-lg">
   Components never use raw palette colours for surfaces and text: they use these roles, which change between light and dark.
 </p>
-<div class="bg-container border r-4 ov-x-auto mb-6">
+<div class="ov-x-auto mb-12">
   <table class="m-0 w-full min-w-40rem">
     <thead>
       <tr>
-        <th class="text-left fs-xs ff-mono tt-upper ls-md text-body fw-semibold">Role</th>
+        <th class="text-left fs-xs ff-mono tt-upper ls-md text-body fw-semibold pl-0">Role</th>
         <th class="text-left fs-xs ff-mono tt-upper ls-md text-body fw-semibold">Light</th>
         <th class="text-left fs-xs ff-mono tt-upper ls-md text-body fw-semibold">Dark</th>
-        <th class="text-left fs-xs ff-mono tt-upper ls-md text-body fw-semibold">Usage</th>
+        <th class="text-left fs-xs ff-mono tt-upper ls-md text-body fw-semibold pr-0">Usage</th>
       </tr>
     </thead>
     <tbody>
       {#each SEMANTIC as role (role.key)}
         <tr>
-          <td class="py-3">
+          <td class="py-3 pl-0">
             <div class="flex-y">
               <span class="fw-semibold text-title fs-sm">{role.label}</span>
               <span class="ff-mono fs-xs text-body">{role.token}</span>
@@ -94,7 +94,7 @@
             <td class="py-3">
               <div class="flex-x ai-center gap-3">
                 <span data-theme={theme} data-color-scheme={name} class="d-block bg-page p-1 r-2 border">
-                  <span class="d-block {SEMANTIC_CLASS[role.key]} w-12 h-9 r-1"></span>
+                  <span class="d-block {SEMANTIC_CLASS[role.key]} w-10 h-7 r-1"></span>
                 </span>
                 <div class="flex-y">
                   <span class="ff-mono fs-sm text-title">{hex(m?.colors[role.key])}</span>
@@ -103,7 +103,7 @@
               </div>
             </td>
           {/each}
-          <td class="py-3 fs-sm text-body">{role.role}</td>
+          <td class="py-3 pr-0 fs-sm text-body">{role.role}</td>
         </tr>
       {/each}
     </tbody>
@@ -111,30 +111,32 @@
 </div>
 
 <!-- Contrast -->
-<div class="d-grid md:grid-cols-2 gap-6 mb-12">
-  {#each schemes as { name, m } (name)}
-    <div class="bg-container border r-4 ov-hidden">
-      <table class="m-0 w-full fs-sm">
-        <thead>
-          <tr>
-            <th class="text-left">Text contrast · <span class="tt-capitalize">{name}</span></th>
-            <th class="text-right">Ratio</th>
-            <th class="text-right">WCAG</th>
-          </tr>
-        </thead>
-        <tbody>
-          {#each PAIRS as pair (pair.label)}
+<h3 class="h4 mt-0 mb-1">Text contrast</h3>
+<p class="text-body mt-0 mb-5 max-w-lg">WCAG 2 contrast of the main text and background pairs.</p>
+<div class="ov-x-auto mb-12">
+  <table class="m-0 w-full min-w-40rem fs-sm">
+    <thead>
+      <tr>
+        <th class="text-left fs-xs ff-mono tt-upper ls-md text-body fw-semibold pl-0">Pair</th>
+        <th class="text-left fs-xs ff-mono tt-upper ls-md text-body fw-semibold">Light</th>
+        <th class="text-left fs-xs ff-mono tt-upper ls-md text-body fw-semibold pr-0">Dark</th>
+      </tr>
+    </thead>
+    <tbody>
+      {#each PAIRS as pair (pair.label)}
+        <tr>
+          <td class="text-title pl-0">{pair.label}</td>
+          {#each schemes as { name, m } (name)}
             {@const c = contrast(m?.colors[pair.fg], m?.colors[pair.bg])}
-            <tr>
-              <td class="text-body">{pair.label}</td>
-              <td class="text-right ff-mono text-title">{c.label}</td>
-              <td class="text-right"><span class="badge r-pill fs-xs {levelClass(c.level)}">{c.level}</span></td>
-            </tr>
+            <td class:pr-0={name === "dark"}>
+              <span class="ff-mono text-title mr-2">{c.label}</span>
+              <span class="badge r-pill fs-xs {levelClass(c.level)}">{c.level}</span>
+            </td>
           {/each}
-        </tbody>
-      </table>
-    </div>
-  {/each}
+        </tr>
+      {/each}
+    </tbody>
+  </table>
 </div>
 
 <!-- Accent tonal scale -->
@@ -143,10 +145,11 @@
   Tints and shades of the accent ({hex(current?.colors.primary)}), available as <code>bg-accent-50</code> to <code>bg-accent-900</code> and on
   every palette colour.
 </p>
-<div class="d-grid grid-cols-5 lg:grid-cols-10 r-3 ov-hidden border mb-12">
+<div class="d-grid grid-cols-5 lg:grid-cols-10 gap-2 mb-12">
   {#each SCALE as { step, cls } (step)}
-    <div class="{cls} h-20 flex-y jc-end p-2">
-      <span class="ff-mono fs-xs bg-container/80 text-title r-1 px-1 w-fit">{step}</span>
+    <div class="flex-y gap-2">
+      <span class="{cls} h-14 r-2 border"></span>
+      <span class="ff-mono fs-xs text-body">{step}</span>
     </div>
   {/each}
 </div>
@@ -156,8 +159,8 @@
 <p class="text-body mt-0 mb-5 max-w-lg">
   Eleven named colours for badges, charts, illustrations and status. Click a colour to copy its value.
 </p>
-<div class="d-grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-3">
+<div class="d-grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-x-5 gap-y-6">
   {#each PALETTE as name (name)}
-    <ColorSwatch swatch={PALETTE_CLASS[name]} {name} token="--su-{name}" color={current?.colors[name]} size="lg" />
+    <ColorSwatch swatch={PALETTE_CLASS[name]} {name} token="--su-{name}" color={current?.colors[name]} />
   {/each}
 </div>

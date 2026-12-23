@@ -3,12 +3,15 @@
   running text with its inline styles.
 -->
 <script>
+  import hljs from "highlight.js";
   import { TYPE_STYLES, primaryFamily, px, em } from "../../lib/designSystem/spec.js";
 
   /** @type {{ m: import("../../lib/designSystem/spec.js").Measured }} */
   let { m } = $props();
 
   const t = $derived(m?.typography ?? {});
+
+  const snippet = $derived(hljs.highlight(`<html data-theme="${m?.theme ?? "sutairu"}">`, { language: "html" }).value);
 
   const FAMILIES = $derived([
     { role: "Title", cls: "ff-title", key: "h1", usage: "Headings, display text, numbers in dashboards." },
@@ -23,9 +26,9 @@
 </script>
 
 <!-- Families -->
-<div class="d-grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-12">
+<div class="d-grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-x-8 gap-y-10 mb-12">
   {#each FAMILIES as f (f.role)}
-    <div class="bg-container border r-4 p-5 flex-y gap-3">
+    <div class="flex-y gap-3 bt-1 pt-4">
       <div class="flex-x jc-between ai-center">
         <span class="ff-mono fs-xs tt-upper ls-md text-accent fw-semibold">{f.role}</span>
         <span class="ff-mono fs-xs text-body">{f.cls}</span>
@@ -35,7 +38,7 @@
         <p class="fw-semibold text-title my-0">{primaryFamily(t[f.key]?.fontFamily)}</p>
         <p class="fs-sm text-body mt-1 mb-0">{f.usage}</p>
       </div>
-      <p class="{f.cls} fs-sm text-body bt-1 pt-3 my-0 ow-anywhere">
+      <p class="{f.cls} fs-sm text-body my-0 ow-anywhere">
         ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz<br />0123456789 &amp; ! ? € %
       </p>
     </div>
@@ -47,9 +50,9 @@
 <p class="text-body mt-0 mb-5 max-w-lg">
   Size · weight · line height · letter spacing, as rendered at this window width (headings are fluid).
 </p>
-<div class="bg-container border r-4 mb-12">
-  {#each TYPE_STYLES as style, i (style.key)}
-    <div class="d-grid grid-cols-1 md:grid-cols-[11rem_1fr_15rem] gap-2 md:gap-6 ai-center px-5 py-4" class:bt-1={i > 0}>
+<div class="bb-1 mb-12">
+  {#each TYPE_STYLES as style (style.key)}
+    <div class="d-grid grid-cols-1 md:grid-cols-[11rem_1fr_15rem] gap-2 md:gap-6 ai-center py-4 bt-1">
       <div class="flex-y">
         <span class="fw-semibold text-title fs-sm">{style.label}</span>
         <span class="ff-mono fs-xs text-body">{style.key}</span>
@@ -77,8 +80,8 @@
 <!-- Running text -->
 <h3 class="h4 mt-0 mb-1">Running text</h3>
 <p class="text-body mt-0 mb-5 max-w-lg">Inline styles inside a paragraph, at the reading width.</p>
-<div class="d-grid lg:grid-cols-2 gap-6">
-  <article class="bg-container border r-4 p-6">
+<div class="d-grid lg:grid-cols-2 gap-10">
+  <article>
     <p class="ff-mono fs-xs tt-upper ls-md text-accent fw-semibold mt-0">Article</p>
     <h3 class="h3 mt-0">Designing with tokens</h3>
     <p class="max-w-prose">
@@ -104,6 +107,6 @@
       <li>Ordered list item</li>
       <li>Second step</li>
     </ol>
-    <pre class="my-0"><code>{`<html data-theme="${m?.theme ?? "sutairu"}">`}</code></pre>
+    <pre class="my-0"><code class="language-html">{@html snippet}</code></pre>
   </div>
 </div>

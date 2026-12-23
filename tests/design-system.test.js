@@ -66,6 +66,7 @@ test("contrast ratios follow WCAG 2", () => {
 
 /** What Probe.svelte measures, with made-up values. */
 function fakeMeasured() {
+  /** @type {Record<string, import("../src/routes/docs/v1/lib/designSystem/color.js").Rgba>} */
   const colors = {};
   const keys = [
     ...PALETTE,

@@ -3,6 +3,7 @@
   modal and tooltips are shown open, in the flow of the board.
 -->
 <script>
+  import hljs from "highlight.js";
   import { hex, px } from "../../lib/designSystem/spec.js";
 
   /** @type {{ m: import("../../lib/designSystem/spec.js").Measured }} */
@@ -14,6 +15,10 @@
     { name: "Tooltip", status: "Beta", owner: "Overlays", updated: "Yesterday" },
     { name: "Data grid", status: "Planned", owner: "Data", updated: "—" },
   ];
+
+  const SNIPPET = hljs.highlight(`<button class="btn btn-primary">
+  Save changes
+</button>`, { language: "html" }).value;
 </script>
 
 <!-- Cards -->
@@ -60,7 +65,7 @@
 </div>
 
 <!-- Modal & table -->
-<div class="d-grid lg:grid-cols-2 gap-6 mb-12">
+<div class="d-grid lg:grid-cols-2 gap-x-10 gap-y-12 mb-12">
   <div>
     <h3 class="h4 mt-0 mb-1">Modal</h3>
     <p class="text-body mt-0 mb-5">Dialog over a dimmed, blurred backdrop ({hex(m?.colors["modal-backdrop"])}).</p>
@@ -81,20 +86,20 @@
   <div>
     <h3 class="h4 mt-0 mb-1">Table</h3>
     <p class="text-body mt-0 mb-5">Minimal rules with optional zebra stripes (<code>odd:bg-accent/5</code>).</p>
-    <div class="bg-container border r-4 ov-x-auto">
+    <div class="ov-x-auto">
       <table class="m-0 w-full fs-sm">
         <thead>
           <tr>
-            <th class="text-left">Component</th>
+            <th class="text-left pl-0">Component</th>
             <th class="text-left">Status</th>
             <th class="text-left">Owner</th>
-            <th class="text-right">Updated</th>
+            <th class="text-right pr-0">Updated</th>
           </tr>
         </thead>
         <tbody class="odd:bg-accent/5">
           {#each ROWS as row (row.name)}
             <tr>
-              <td class="text-title fw-medium">{row.name}</td>
+              <td class="text-title fw-medium pl-0">{row.name}</td>
               <td>
                 {#if row.status === "Stable"}<span class="badge bg-green/15 text-green r-pill fs-xs">Stable</span>
                 {:else if row.status === "Beta"}<span class="badge bg-orange/15 text-orange r-pill fs-xs">Beta</span>
@@ -102,7 +107,7 @@
                 {/if}
               </td>
               <td>{row.owner}</td>
-              <td class="text-right text-body">{row.updated}</td>
+              <td class="text-right text-body pr-0">{row.updated}</td>
             </tr>
           {/each}
         </tbody>
@@ -112,8 +117,8 @@
 </div>
 
 <!-- Feedback -->
-<div class="d-grid md:grid-cols-2 gap-6 mb-12">
-  <div class="bg-container border r-4 p-6 flex-y gap-4">
+<div class="d-grid md:grid-cols-2 gap-x-10 gap-y-10 mb-12">
+  <div class="flex-y gap-4 bt-1 pt-4">
     <h3 class="h5 my-0">Badges</h3>
     <div class="flex-x fw-wrap gap-2">
       <span class="badge bg-accent text-white">Accent</span>
@@ -129,7 +134,7 @@
       <span class="fs-sm text-title">Inbox <span class="badge-dot bg-green">&nbsp;</span></span>
     </div>
   </div>
-  <div class="bg-container border r-4 p-6 flex-y gap-4">
+  <div class="flex-y gap-4 bt-1 pt-4">
     <h3 class="h5 my-0">Tooltips</h3>
     <div class="flex-y ai-start gap-3">
       <span class="tip ds-pin-open"><span class="tip-body">Copied to clipboard</span></span>
@@ -148,9 +153,7 @@
   Inline code on {hex(m?.colors["code-bg"])}, blocks on {hex(m?.colors["code-block-bg"])}.
 </p>
 <div class="d-grid md:grid-cols-2 gap-6 ai-start">
-  <pre class="my-0"><code>{`<button class="btn btn-primary">
-  Save changes
-</button>`}</code></pre>
+  <pre class="my-0"><code class="language-html">{@html SNIPPET}</code></pre>
   <p class="my-0">
     Add <code>btn btn-primary</code> to a button, or press <kbd>Shift</kbd> + <kbd>Enter</kbd> to run the playground.
   </p>

@@ -13,7 +13,7 @@
 <p class="text-body mt-0 mb-5 max-w-lg">
   Surface background, {px(m?.borders.input)} {hex(m?.colors["input-border"])} border, {px(m?.rounded.input)} corners. Focus adds a translucent ring.
 </p>
-<div class="bg-container border r-4 p-6 d-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-5 mb-12">
+<div class="d-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6 mb-12">
   <div>
     <label class="input-label" for="ds-in-default">Default</label>
     <input class="input" id="ds-in-default" placeholder="Placeholder text" />
@@ -42,8 +42,8 @@
   </div>
 </div>
 
-<div class="d-grid md:grid-cols-2 gap-6">
-  <div class="bg-container border r-4 p-6 flex-y gap-4">
+<div class="d-grid md:grid-cols-2 gap-x-10 gap-y-10">
+  <div class="flex-y gap-4 bt-1 pt-4">
     <h3 class="h5 my-0">Field types</h3>
     <div>
       <label class="input-label" for="ds-select">Select</label>
@@ -62,7 +62,7 @@
       <input class="input" type="file" id="ds-file" />
     </div>
   </div>
-  <div class="bg-container border r-4 p-6 flex-y gap-4">
+  <div class="flex-y gap-4 bt-1 pt-4">
     <h3 class="h5 my-0">Input groups</h3>
     <div class="input-group">
       <span class="bg-subtle"><i class="icon i-magnifying-glass"></i></span>

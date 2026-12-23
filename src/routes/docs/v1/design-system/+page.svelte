@@ -122,23 +122,23 @@
     <h1 class="h1 fs-fluid-3-5 mt-3 mb-4 lh-1/1">{capitalize($activeTheme)}</h1>
     <p class="fs-xl text-body max-w-lg my-0">{themeDescription($activeTheme)}</p>
 
-    <dl class="d-grid grid-cols-2 md:grid-cols-4 gap-1px bg-subtle border r-4 ov-hidden mt-10 mb-0">
-      <div class="bg-container p-5 flex-y gap-2">
+    <dl class="d-grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-6 mt-10 mb-0">
+      <div class="bt-1 pt-4 flex-y gap-2">
         <dt class="fs-xs ff-mono tt-upper ls-md text-body">Accent</dt>
         <dd class="m-0 flex-x ai-center gap-2">
           <span class="bg-accent w-6 h-6 r-pill"></span>
           <span class="ff-mono text-title fw-semibold">{hex(current?.colors.primary)}</span>
         </dd>
       </div>
-      <div class="bg-container p-5 flex-y gap-2">
+      <div class="bt-1 pt-4 flex-y gap-2">
         <dt class="fs-xs ff-mono tt-upper ls-md text-body">Titles</dt>
         <dd class="m-0 ff-title text-title fw-bold fs-xl">{primaryFamily(current?.typography.h1?.fontFamily)}</dd>
       </div>
-      <div class="bg-container p-5 flex-y gap-2">
+      <div class="bt-1 pt-4 flex-y gap-2">
         <dt class="fs-xs ff-mono tt-upper ls-md text-body">Body</dt>
         <dd class="m-0 text-title fs-xl">{primaryFamily(current?.typography["body-md"]?.fontFamily)}</dd>
       </div>
-      <div class="bg-container p-5 flex-y gap-2">
+      <div class="bt-1 pt-4 flex-y gap-2">
         <dt class="fs-xs ff-mono tt-upper ls-md text-body">Radius</dt>
         <dd class="m-0 text-title fs-xl ff-mono">{px(current?.rounded.button)} · {px(current?.rounded.card)}</dd>
       </div>
