@@ -1,0 +1,382 @@
+<h1 class="h1">Toasts</h1>
+<p>Short notifications that appear over the page and go away on their own. A toast has a type, a title, an optional text and a close cross. Everything else (icon, avatar, actions, progress bar) is your own markup, styled with utilities.</p>
+<p>Toasts work in three ways, all with the same classes:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>You write</th>
+<th>You get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pure HTML</td>
+<td>the toast markup</td>
+<td>styling, type colour, stacking</td>
+</tr>
+<tr>
+<td><code>Toast.init()</code></td>
+<td>the same markup and one line of JS</td>
+<td>close buttons, <code>data-duration</code> timers</td>
+</tr>
+<tr>
+<td><code>Toaster</code></td>
+<td>one <code>&#x3C;template></code> and <code>toaster.show()</code></td>
+<td>toasts made on demand, timers paused on hover, screen reader announcements</td>
+</tr>
+</tbody>
+</table>
+<h2 class="h2">Getting Started</h2>
+<p>Both classes come from the package:</p>
+<pre><code class="language-javascript">import { Toast, Toaster } from "@merlin-chatou/sutairu";
+</code></pre>
+<ul>
+<li><strong><code>Toast</code></strong> is enough for toasts already written in the page: call <code>Toast.init()</code>.</li>
+<li><strong><code>Toaster</code></strong> builds toasts from a template. Creating one calls <code>Toast.init()</code> for you, so import <code>Toast</code> only to use its methods directly (<code>Toast.getOrCreate()</code>, for example).</li>
+</ul>
+<blockquote>
+<p>⚠️ <strong>Important:</strong> call <code>Toast.init()</code> or <code>new Toaster()</code> once the DOM is ready, at the bottom of the <code>&#x3C;body></code> or in a <code>DOMContentLoaded</code> listener.</p>
+</blockquote>
+<h2 class="h2">Structure</h2>
+<div class="toast" data-type="success">
+  <i class="icon i-check"></i>
+  <div>
+    <p class="title">Changes saved</p>
+    <p class="content">Workspace theme and typography tokens are now live.</p>
+  </div>
+  <button class="btn-close" aria-label="Close"></button>
+</div>
+<pre><code class="language-html">&#x3C;div class="toast" data-type="success">
+  &#x3C;i class="icon i-check">&#x3C;/i>
+  &#x3C;div>
+    &#x3C;p class="title">Changes saved&#x3C;/p>
+    &#x3C;p class="content">Workspace theme and typography tokens are now live.&#x3C;/p>
+  &#x3C;/div>
+  &#x3C;button class="btn-close" aria-label="Close">&#x3C;/button>
+&#x3C;/div>
+</code></pre>
+<ul>
+<li><strong><code>toast</code></strong>: the container. A flex row that follows the order of the markup: move a child in the HTML and it moves on screen.</li>
+<li><strong><code>title</code></strong> and <strong><code>content</code></strong>: the title and the text. Both are cut after two lines. The element holding them takes the remaining width, and needs no class.</li>
+<li><strong><code>btn-close</code></strong>: the close cross.</li>
+<li><strong><code>.icon</code></strong>, a <code>.stack</code> of icons, or a <code>.loader</code>: the icon takes the type colour and is centred on the first line of text.</li>
+</ul>
+<p>Leave out the text for a toast with a title only, or the icon for a toast with text only.</p>
+<div class="toast">
+  <div>
+    <p class="title">Icon on the right</p>
+    <p class="content">Only the order of the markup changed.</p>
+  </div>
+  <i class="icon i-bell"></i>
+  <button class="btn-close" aria-label="Close"></button>
+</div>
+<h2 class="h2">Types</h2>
+<p><code>data-type</code> sets the colour of the icon and of a <code>&#x3C;progress></code> bar. Each theme gives the colours.</p>
+<table>
+<thead>
+<tr>
+<th><code>data-type</code></th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>primary</code></td>
+<td>loading, app events</td>
+</tr>
+<tr>
+<td><code>success</code></td>
+<td>a finished action</td>
+</tr>
+<tr>
+<td><code>danger</code></td>
+<td>an error</td>
+</tr>
+<tr>
+<td><code>warning</code></td>
+<td>something to check</td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td>system information</td>
+</tr>
+<tr>
+<td><code>neutral</code></td>
+<td>the default, when there is no <code>data-type</code></td>
+</tr>
+</tbody>
+</table>
+<p>A custom type such as <code>data-type="upload"</code> works too (the toaster uses it to pick the parts of its template). It stays neutral until you give it a colour:</p>
+<pre><code class="language-css">.toast[data-type="upload"] { --su-toast-accent: var(--su-purple); }
+</code></pre>
+<p>Sutairu icons stack, so a circled or boxed icon needs no new drawing:</p>
+<div class="toast" data-type="danger">
+  <div class="stack">
+    <i class="icon i-circle-solid"></i>
+    <i class="icon i-times-solid text-white fs-0.6em"></i>
+  </div>
+  <div>
+    <p class="title">Payment failed</p>
+    <p class="content">Card ending in 4242 was declined. Update billing or try again.</p>
+    <div class="d-flex gap-0.5rem mt-0.5rem">
+      <button class="btn btn-danger">Retry</button>
+    </div>
+  </div>
+  <button class="btn-close" aria-label="Close"></button>
+</div>
+<pre><code class="language-html">&#x3C;div class="toast" data-type="danger">
+  &#x3C;div class="stack">
+    &#x3C;i class="icon i-circle-solid">&#x3C;/i>
+    &#x3C;i class="icon i-times-solid text-white fs-0.6em">&#x3C;/i>
+  &#x3C;/div>
+  &#x3C;div>
+    &#x3C;p class="title">Payment failed&#x3C;/p>
+    &#x3C;p class="content">Card ending in 4242 was declined. Update billing or try again.&#x3C;/p>
+    &#x3C;div class="d-flex gap-0.5rem mt-0.5rem">
+      &#x3C;button class="btn btn-danger">Retry&#x3C;/button>
+    &#x3C;/div>
+  &#x3C;/div>
+  &#x3C;button class="btn-close" aria-label="Close">&#x3C;/button>
+&#x3C;/div>
+</code></pre>
+<div class="toast" data-type="warning">
+  <div class="stack">
+    <i class="icon i-equilateral-solid"></i>
+    <i class="icon i-warning-solid text-white fs-0.6em"></i>
+  </div>
+  <div>
+    <p class="title">Storage almost full</p>
+    <p class="content">9.2 GB of 10 GB used. Archive old exports to avoid upload blocks, or upgrade your plan to get more space for the whole team.</p>
+  </div>
+  <button class="btn-close" aria-label="Close"></button>
+</div>
+<div class="toast" data-type="primary">
+  <span class="loader"></span>
+  <div>
+    <p class="title">Exporting tokens…</p>
+    <p class="content">Building CSS variables (14 of 20 files).</p>
+    <progress class="w-100% mt-0.5rem" value="70" max="100"></progress>
+  </div>
+  <button class="btn-close" aria-label="Close"></button>
+</div>
+<h2 class="h2">Customizing</h2>
+<p>The toast rules are in the components layer, so utilities on the toast or on its children win without <code>!</code>:</p>
+<pre><code class="language-html">&#x3C;div class="toast r-0 b-0" data-type="info">
+  &#x3C;i class="icon i-info-solid text-pink-500">&#x3C;/i>
+  …
+&#x3C;/div>
+</code></pre>
+<p>To change toasts for a whole theme, edit the <code>--su-toast-*</code> variables of <code>themes/&#x3C;name>/toast.css</code>. To change one toast, set them on it: <code>style="--su-toast-accent: hotpink"</code>.</p>
+<h2 class="h2">Toaster</h2>
+<p>The toaster stacks toasts. It is fixed but has no position of its own: place it with utilities.</p>
+<table>
+<thead>
+<tr>
+<th>Position</th>
+<th>Classes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bottom right</td>
+<td><code>toaster bottom-1rem right-1rem</code></td>
+</tr>
+<tr>
+<td>Bottom center</td>
+<td><code>toaster bottom-1rem left-middle</code></td>
+</tr>
+<tr>
+<td>Bottom left</td>
+<td><code>toaster bottom-1rem left-1rem</code></td>
+</tr>
+<tr>
+<td>Top right</td>
+<td><code>toaster toaster-top top-1rem right-1rem</code></td>
+</tr>
+<tr>
+<td>Top center</td>
+<td><code>toaster toaster-top top-1rem left-middle</code></td>
+</tr>
+<tr>
+<td>Top left</td>
+<td><code>toaster toaster-top top-1rem left-1rem</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>toaster</code></strong>: a column of toasts, the newest one at the bottom.</li>
+<li><strong><code>toaster-top</code></strong>: for a toaster at the top of the screen. The newest toast is at the top, and toasts slide in from above.</li>
+<li><strong><code>toaster-stack</code></strong>: collapses the toasts. The two previous ones shrink to strips behind the newest one, and the stack opens on hover or keyboard focus. <code>--su-toaster-peek</code> sets how much of the second toast shows, <code>--su-toaster-peek-2</code> how much of the third one shows behind it, and <code>--su-toaster-duration</code> how long opening and closing take. The animation needs no JS. It uses <code>interpolate-size</code>, so browsers that don't support it yet open and close the stack without animation.</li>
+</ul>
+<p>Add <code>pos-static</code> to keep a toaster in the flow of the page:</p>
+<div class="toaster toaster-stack pos-static">
+  <div class="toast" data-type="info">
+    <i class="icon i-info-solid"></i>
+    <div><p class="title">Snapshot queued</p></div>
+    <button class="btn-close" aria-label="Close"></button>
+  </div>
+  <div class="toast" data-type="warning">
+    <i class="icon i-warning-solid"></i>
+    <div><p class="title">Rate limit at 85%</p></div>
+    <button class="btn-close" aria-label="Close"></button>
+  </div>
+  <div class="toast" data-type="success">
+    <i class="icon i-check"></i>
+    <div>
+      <p class="title">Tokens published</p>
+      <p class="content">Release v1.6.1 is now available.</p>
+    </div>
+    <button class="btn-close" aria-label="Close"></button>
+  </div>
+</div>
+<pre><code class="language-html">&#x3C;div class="toaster toaster-stack bottom-1rem right-1rem">
+  &#x3C;div class="toast" data-type="info">…&#x3C;/div>
+  &#x3C;div class="toast" data-type="warning">…&#x3C;/div>
+  &#x3C;div class="toast" data-type="success">…&#x3C;/div>
+&#x3C;/div>
+</code></pre>
+<h2 class="h2">JavaScript</h2>
+<h3 class="h3">Toasts already in the page</h3>
+<p><code>Toast.init()</code> makes every <code>.btn-close</code> and <code>[data-dismiss]</code> close its toast, and starts the timer of the toasts that have a <code>data-duration</code> (in milliseconds).</p>
+<pre><code class="language-javascript">import { Toast } from "@merlin-chatou/sutairu";
+
+Toast.init();
+</code></pre>
+<pre><code class="language-html">&#x3C;div class="toast" data-type="success" data-duration="4000">…&#x3C;/div>
+</code></pre>
+<h3 class="h3">Toasts made on demand</h3>
+<p>Put a <code>&#x3C;template></code> in the toaster. It holds the toast every type shares. The parts written for one type only carry a <code>data-type</code>: the toaster keeps those that match and removes the others.</p>
+<pre><code class="language-html">&#x3C;div class="toaster bottom-1rem right-1rem" id="toaster">
+  &#x3C;template>
+    &#x3C;div class="toast">
+      &#x3C;i data-type="success" class="icon i-check">&#x3C;/i>
+      &#x3C;i data-type="danger" class="icon i-times-solid">&#x3C;/i>
+      &#x3C;i data-type="info" class="icon i-info-solid">&#x3C;/i>
+      &#x3C;div>
+        &#x3C;p class="title">&#x3C;/p>
+        &#x3C;p class="content">&#x3C;/p>
+        &#x3C;div data-type="danger" class="d-flex gap-0.5rem mt-0.5rem">
+          &#x3C;button data-action="retry" class="btn btn-danger">Retry&#x3C;/button>
+        &#x3C;/div>
+      &#x3C;/div>
+      &#x3C;button class="btn-close" aria-label="Close">&#x3C;/button>
+    &#x3C;/div>
+  &#x3C;/template>
+&#x3C;/div>
+</code></pre>
+<pre><code class="language-javascript">import { Toaster } from "@merlin-chatou/sutairu";
+
+const toaster = new Toaster("#toaster");
+
+toaster.show({ type: "success", title: "Changes saved" });
+
+const toast = toaster.show({
+  type: "danger",
+  title: "Payment failed",
+  content: "Card ending in 4242 was declined.",
+  actions: { retry: (toast) => { pay(); toast.close(); } },
+});
+</code></pre>
+<p>Because the classes are written in your HTML, Sutairu sees them and generates only the CSS of the types you use.</p>
+<p><code>show()</code> options:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>the <code>data-type</code> of the toast. Keeps the template parts with the same <code>data-type</code>.</td>
+</tr>
+<tr>
+<td><code>title</code>, <code>content</code></td>
+<td>set as plain text, never read as HTML. Left empty, the element is removed.</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>milliseconds before the toast closes; <code>0</code> keeps it until it is closed. Default: 5000, or 0 when the toast holds a button or a link, which a keyboard user could not reach in time.</td>
+</tr>
+<tr>
+<td><code>actions</code></td>
+<td>functions called by the <code>[data-action]</code> buttons of the same name, with the toast and the click event.</td>
+</tr>
+<tr>
+<td><code>template</code></td>
+<td>another <code>&#x3C;template></code> (element or selector), for a toast that looks different.</td>
+</tr>
+</tbody>
+</table>
+<p><code>show()</code> returns the toast. Its element is <code>toast.el</code>, to add anything else:</p>
+<pre><code class="language-javascript">const upload = toaster.show({ type: "primary", title: "report.pdf", template: "#toast-upload", duration: 0 });
+upload.el.querySelector("progress").value = 40;
+</code></pre>
+<p><code>new Toaster(element, options)</code> takes <code>template</code> (default: the toaster's own <code>&#x3C;template></code>) and <code>max</code>, the number of toasts kept at once (default: <code>data-max</code>, else 5). The oldest one closes beyond it. <code>toaster.closeAll()</code> closes every toast.</p>
+<h3 class="h3">Toast methods</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>show(parent?)</code></td>
+<td>Appends the toast to <code>parent</code> if it is not in the page yet, and starts its timer. Resolves when the entry animation ends.</td>
+</tr>
+<tr>
+<td><code>close()</code></td>
+<td>Plays the exit animation, then removes the toast. Resolves once it is removed.</td>
+</tr>
+<tr>
+<td><code>pause()</code>, <code>resume()</code></td>
+<td>Holds and restarts the timer.</td>
+</tr>
+<tr>
+<td><code>Toast.getOrCreate(element)</code></td>
+<td>The toast of an element, created if needed.</td>
+</tr>
+</tbody>
+</table>
+<p>Timers stop while the pointer is over the toaster, while a toast has keyboard focus and while the page is hidden.</p>
+<h3 class="h3">Events</h3>
+<p>Dispatched on the toast element. They bubble, and <code>event.detail.toast</code> is the toast.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>onToastShow</code></td>
+<td><code>show()</code> is called.</td>
+</tr>
+<tr>
+<td><code>onToastShown</code></td>
+<td>The entry animation has ended.</td>
+</tr>
+<tr>
+<td><code>onToastClose</code></td>
+<td><code>close()</code> is called. Call <code>event.preventDefault()</code> to keep the toast.</td>
+</tr>
+<tr>
+<td><code>onToastClosed</code></td>
+<td>The exit animation has ended, just before the toast is removed.</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-javascript">document.addEventListener("onToastClosed", (event) => console.log(event.detail.toast.el));
+</code></pre>
+<h2 class="h2">Accessibility</h2>
+<ul>
+<li>The toaster becomes a live region (<code>aria-live="polite"</code>, <code>role="region"</code>, <code>aria-label="Notifications"</code>), unless you set those attributes yourself. Screen readers only announce a live region that is already in the page, so write the toaster in your HTML.</li>
+<li>A <code>danger</code> toast made by the toaster gets <code>role="alert"</code> and interrupts the screen reader; the others get <code>role="status"</code>.</li>
+<li>Give each <code>btn-close</code> an <code>aria-label</code>.</li>
+<li>With reduced motion turned on in the system, toasts appear and go without animation.</li>
+</ul>

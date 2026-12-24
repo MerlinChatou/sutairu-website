@@ -1,0 +1,84 @@
+<h1 class="h1">Hyphens</h1>
+<p>Hyphens utilities control whether the browser may split a word with a hyphen when it reaches the end of a line.</p>
+<p>They map directly to the CSS <code>hyphens</code> property. They matter most with justified text (<code>text-justify</code>) in a narrow column: when a long word cannot fit on a line, it wraps whole to the next one and the browser stretches the gaps between the remaining words. Letting it split the word keeps the spacing even.</p>
+<h2 class="h2">Class Reference</h2>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>CSS</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hy-none</code></td>
+<td><code>hyphens: none;</code></td>
+<td>Words are never split, not even at a soft hyphen (<code>&#x26;shy;</code>).</td>
+</tr>
+<tr>
+<td><code>hy-manual</code></td>
+<td><code>hyphens: manual;</code></td>
+<td>Default. Words are split only at a soft hyphen (<code>&#x26;shy;</code>) or at a hyphen already in the word.</td>
+</tr>
+<tr>
+<td><code>hy-auto</code></td>
+<td><code>hyphens: auto;</code></td>
+<td>The browser decides where to split, using the hyphenation dictionary of the element's language.</td>
+</tr>
+</tbody>
+</table>
+<p>Every class supports the <code>!</code> important flag (<code>!hy-auto</code>) and all variants (<code>md:hy-none</code>, <code>lg:hy-auto</code>).</p>
+<h2 class="h2">Behavior Overview</h2>
+<h3 class="h3"><code>hy-auto</code> needs a language</h3>
+<ul>
+<li>The browser picks its dictionary from the <code>lang</code> attribute of the element or of an ancestor, usually <code>&#x3C;html lang="fr"></code>.</li>
+<li>Without a <code>lang</code>, or for a language the browser has no dictionary for, <code>hy-auto</code> does nothing: words simply don't split, as with <code>hy-manual</code>.</li>
+<li>Each language splits differently, so a page mixing languages should set <code>lang</code> on each block.</li>
+</ul>
+<h3 class="h3">Justified text in a narrow box</h3>
+<p>The two paragraphs below have the same classes. Each one is split with the rules of its own language.</p>
+<div class="card max-w-16rem p-3 d-flex fd-col gap-3">
+  <p lang="fr" class="text-justify hy-auto fs-sm">
+    L'anticonstitutionnellement célèbre documentation typographique recommande systématiquement l'hyphénation automatique des paragraphes justifiés.
+  </p>
+  <p lang="en" class="text-justify hy-auto fs-sm">
+    Internationalization requirements occasionally necessitate comprehensive typographical considerations for justified paragraphs.
+  </p>
+</div>
+<pre><code class="language-html">&#x3C;p lang="fr" class="text-justify hy-auto">
+  L'anticonstitutionnellement célèbre documentation typographique…
+&#x3C;/p>
+&#x3C;p lang="en" class="text-justify hy-auto">
+  Internationalization requirements occasionally necessitate…
+&#x3C;/p>
+</code></pre>
+<h3 class="h3">Hyphenate on phones only</h3>
+<p>On a wide screen the lines are long enough to justify without splitting words. Add <code>md:hy-none</code> to turn hyphenation off from the <code>md</code> breakpoint up.</p>
+<div class="card max-w-16rem p-3">
+  <p lang="en" class="text-justify hy-auto md:hy-none fs-sm">
+    Internationalization requirements occasionally necessitate comprehensive typographical considerations.
+  </p>
+</div>
+<pre><code class="language-html">&#x3C;html lang="en">
+  …
+  &#x3C;p class="text-justify hy-auto md:hy-none">
+    Internationalization requirements occasionally necessitate…
+  &#x3C;/p>
+&#x3C;/html>
+</code></pre>
+<h3 class="h3">Breaking at a precise place</h3>
+<p>To choose exactly where a word may break, put a soft hyphen (<code>&#x26;shy;</code>) in it. The hyphen is invisible unless the word is split there. It works with <code>hy-manual</code> (the default) and <code>hy-auto</code>, and is ignored by <code>hy-none</code>.</p>
+<div class="card max-w-16rem p-3 d-flex fd-col gap-3">
+  <p class="hy-manual fs-sm">
+    <code class="fs-xs fw-bold">hy-manual</code><br>
+    Super&shy;cali&shy;fragi&shy;listic&shy;expi&shy;ali&shy;docious&shy;ness
+  </p>
+  <p class="hy-none fs-sm ow-anywhere">
+    <code class="fs-xs fw-bold">hy-none</code><br>
+    Super&shy;cali&shy;fragi&shy;listic&shy;expi&shy;ali&shy;docious&shy;ness
+  </p>
+</div>
+<pre><code class="language-html">&#x3C;p class="hy-manual">Super&#x26;shy;cali&#x26;shy;fragi&#x26;shy;listic&#x26;shy;expi&#x26;shy;ali&#x26;shy;docious&#x26;shy;ness&#x3C;/p>
+&#x3C;p class="hy-none">Super&#x26;shy;cali&#x26;shy;fragi&#x26;shy;listic&#x26;shy;expi&#x26;shy;ali&#x26;shy;docious&#x26;shy;ness&#x3C;/p>
+</code></pre>

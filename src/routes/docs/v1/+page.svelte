@@ -52,6 +52,7 @@
   import TableCard from "./components/Cards/TableCard.svelte";
   import TextColorsCard from "./components/Cards/TextColorCard.svelte";
   import ThemesCard from "./components/Cards/ThemesCard.svelte";
+  import ToastCard from "./components/Cards/ToastCard.svelte";
   import TooltipCard from "./components/Cards/TooltipCard.svelte";
   import TransitionCard from "./components/Cards/TransitionCard.svelte";
   import TranslateCard from "./components/Cards/TranslateCard.svelte";
@@ -63,8 +64,10 @@
   import VerticalAlignCard from "./components/Cards/VerticalAlignCard.svelte";
   import ListStyleCard from "./components/Cards/ListStyleCard.svelte";
   import OverflowWrapCard from "./components/Cards/OverflowWrapCard.svelte";
+  import HyphensCard from "./components/Cards/HyphensCard.svelte";
 
   import DocumentationModal from "./components/DocumentationModal.svelte";
+  import Toaster from "./components/Toaster.svelte";
   import NoSearchResult from "./components/Search/NoSearchResult.svelte";
 
   import ModalBasicExample from "./components/DemoModals/ModalBasicExample.svelte";
@@ -195,6 +198,7 @@
     <WhiteSpaceCard />
     <WordBreakCard />
     <OverflowWrapCard />
+    <HyphensCard />
     <DisplayCard />
     <MarginCard />
     <PaddingCard />
@@ -225,6 +229,7 @@
 
     <LoaderCard />
     <BtnCloseCard />
+    <ToastCard />
   </div>
 
   <NoSearchResult />
@@ -241,6 +246,7 @@
   <ModalFixWidth />
   <ModalFullWidth />
   <ThemeModal />
+  <Toaster />
 </div>
 
 <style>

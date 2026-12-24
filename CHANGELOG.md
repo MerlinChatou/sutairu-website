@@ -2,6 +2,14 @@
 
 Notable changes to the sutairu.dev website.
 
+## 1.7.0
+
+- Built with Sutairu 1.7.0: smaller CSS (theme variables are tree-shaken), input groups that take button links, one thin separator between grouped controls, and focused buttons that keep their own border colour.
+- New Toasts card: one button per type (primary, success, error, warning, info, neutral) adds a toast to a toaster at the bottom right of the page, and it closes on its own after 4 seconds. The `<code>` button opens the new Toasts docs page.
+- New Hyphens card for `hy-none`, `hy-manual` and `hy-auto`, with its docs page.
+- The home header groups the GitHub, npm, Icons, Playground, Design system and Install links in one input group, with tooltips.
+- A Design system page for each theme.
+
 ## 1.6.1
 
 - Built with Sutairu 1.6.1 (it skips 1.5.0 and 1.6.0): readable `<kbd>` keys in light mode with their theme shadow, softer Academics buttons, and textareas with a themeable line height.

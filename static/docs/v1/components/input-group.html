@@ -44,6 +44,21 @@
   &#x3C;input type="password" class="input" placeholder="••••••••" />
 &#x3C;/div>
 </code></pre>
+<h2 class="h2">Button Groups</h2>
+<p>A group can hold only buttons, or links styled as buttons (<code>&#x3C;a class="btn"></code>). Every <code>.btn</code> child loses its own border and corners, so the group draws one outline around them.</p>
+<div class="card p-4 flex-y gap-4 max-w-sm">
+  <nav class="input-group r-pill w-fit">
+    <a href="#" aria-label="GitHub" class="btn btn-secondary"><i class="icon i-github"></i></a>
+    <a href="#" aria-label="npm" class="btn btn-secondary"><i class="icon i-npm"></i></a>
+    <a href="#" class="btn btn-primary"><i class="icon i-lightning-solid"></i> Install</a>
+  </nav>
+</div>
+<pre><code class="language-html">&#x3C;nav class="input-group r-pill w-fit">
+  &#x3C;a href="#" aria-label="GitHub" class="btn btn-secondary">&#x3C;i class="icon i-github">&#x3C;/i>&#x3C;/a>
+  &#x3C;a href="#" aria-label="npm" class="btn btn-secondary">&#x3C;i class="icon i-npm">&#x3C;/i>&#x3C;/a>
+  &#x3C;a href="#" class="btn btn-primary">&#x3C;i class="icon i-lightning-solid">&#x3C;/i> Install&#x3C;/a>
+&#x3C;/nav>
+</code></pre>
 <h2 class="h2">Validation Status Blocks</h2>
 <p>Provide immediate structural theme indications across the collective outline boundary box using active status modifier flags.</p>
 <table>
