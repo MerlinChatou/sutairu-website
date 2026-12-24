@@ -29,6 +29,7 @@
   <div class="card opacity-0" id="input-group" bind:this={cardEl}>
     <div class="header d-flex jc-between ai-center" bind:this={header}>
       <h4 class="h4">Input Group</h4>
+      <div hidden>input form button</div>
     </div>
     <div class="body d-flex fd-col gap-4" bind:this={body}>
       <div class="input-group">

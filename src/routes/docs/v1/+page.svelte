@@ -122,29 +122,49 @@
 <Navbar />
 
 <div class="px-1 pb-5vh tg-glow dotted-black-30 dark:dotted-white-875 min-h-100vh">
-  <div class="flex-x fd-row gap-2 as-center jc-center mt-0 mb-2 pt-3">
-    <i class="icon i-sutairu fs-5xl h-fit m-0 as-center text-white-0 bg-accent r-3"></i>
-    <h1 class="h1 d-inline my-0">Sutairu</h1>
-  </div>
+  <header class="flex-y ai-center gap-4 pt-3 mb-6 md:mb-8">
+    <div class="flex-x fd-row gap-2 jc-center">
+      <i class="icon i-sutairu fs-5xl h-fit m-0 as-center text-white-0 bg-accent r-3"></i>
+      <h1 class="h1 d-inline my-0">Sutairu</h1>
+    </div>
 
-  <div class="my-4 flex-x p-3 jc-center gap-4">
-    <a href="https://github.com/MerlinChatou/sutairu/blob/main/LICENSE" target="_blank" class="td-none flex-x ai-center gap-1 hover:sc-105">
-      <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT license" />
-    </a>
-    <a href="https://github.com/MerlinChatou/sutairu/blob/main/README.md" target="_blank" class="td-none flex-x ai-center gap-2 hover:sc-105">
-      <i class="icon i-github"></i> Github
-    </a>
-    <a href="https://www.npmjs.com/package/@merlin-chatou/sutairu" target="_blank" class="td-none flex-x ai-center gap-1 hover:sc-105">
-      <i class="icon i-npm"></i> npm
-    </a>
-    <a href="/docs/v1/install" target="_blank" class="btn btn-primary pl-3 pr-4 td-none flex-x ai-center gap-0 hover:sc-105">
-      <i class="icon i-lightning-solid"></i> Install
-    </a>
-  </div>
+    <nav aria-label="Project links" class="input-group w-fit bg-container">
+      <a aria-label="GitHub" href="https://github.com/MerlinChatou/sutairu" target="_blank" rel="noopener noreferrer" class="btn btn-secondary px-3 py-2 tip tip-bottom">
+        <i class="icon i-github"></i>
+        <span class="tip-body mt-3">GitHub</span>
+      </a>
+      <a aria-label="npm" href="https://www.npmjs.com/package/@merlin-chatou/sutairu" target="_blank" rel="noopener noreferrer" class="btn btn-secondary px-3 py-2 tip tip-bottom">
+        <i class="icon i-npm"></i>
+        <span class="tip-body mt-3">npm</span>
+      </a>
+      <a aria-label="Icons" href="/docs/v1/icons" class="btn btn-secondary px-3 py-2 tip tip-bottom">
+        <i class="icon i-four-icons"></i>
+        <span class="tip-body mt-3">Icons</span>
+      </a>
+      <a aria-label="Playground" href="/docs/v1/playground" class="btn btn-secondary px-3 py-2 tip tip-bottom">
+        <i class="icon i-code"></i>
+        <span class="tip-body mt-3">Playground</span>
+      </a>
+      <a aria-label="Design system" href="/docs/v1/design-system" class="btn btn-secondary px-3 py-2 tip tip-bottom">
+        <i class="icon i-brush-solid"></i>
+        <span class="tip-body mt-3">Design system</span>
+      </a>
+      <a href="/docs/v1/install" class="btn btn-primary px-3 py-2">
+        <i class="icon i-lightning-solid"></i>
+        Install
+      </a>
+    </nav>
 
-  <p class="max-w-lg mx-auto text-center mb-6 md:mb-8">
-    Lightweight, high-performance utility CSS framework designed to scan your project files and generate optimized, atomic styles in real-time.
-  </p>
+    <div class="flex-x jc-center">
+      <a href="https://github.com/MerlinChatou/sutairu/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="td-none flex-x hover:sc-105">
+        <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT license" />
+      </a>
+    </div>
+
+    <p class="max-w-lg text-center m-0">
+      Lightweight, high-performance utility CSS framework designed to scan your project files and generate optimized, atomic styles in real-time.
+    </p>
+  </header>
 
   <div bind:this={masonry} class="masonry px-2 pb-5">
     <ColorSchemeCard />
