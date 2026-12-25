@@ -21,3 +21,6 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Written by google-github-actions/auth during a deployment, must not be uploaded with the source
+gha-creds-*.json

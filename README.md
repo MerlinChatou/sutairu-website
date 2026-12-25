@@ -32,6 +32,18 @@ npm run preview
 
 
 
+### Deploying
+
+Pushing to `main` does not deploy. Pushing a version tag does: `.github/workflows/deploy.yml` runs the tests and the build, then deploys to Firebase App Hosting. The tag must match the version in `package.json`:
+
+```bash
+git tag -a v1.9.1 -m "Website for Sutairu v1.9.1"
+git push origin v1.9.1
+```
+
+The workflow signs in to Google Cloud with Workload Identity Federation, so no key is stored. It reads two repository variables: `GCP_WORKLOAD_IDENTITY_PROVIDER` and `GCP_SERVICE_ACCOUNT`.
+
+
 ## Working with Sutairu in This Repo
 
 Because this repository is the website itself, it consumes `@merlin-chatou/sutairu` to style its own pages and components.
