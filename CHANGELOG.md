@@ -4,6 +4,7 @@ Notable changes to the sutairu.dev website.
 
 ## 1.9.0
 
+- The site serves its own fonts: visitors' browsers no longer contact Google Fonts, and the main font is preloaded so text settles sooner. The build fails if a built file points to Google Fonts again.
 - Built with Sutairu 1.9.0, which adds the `fonts: false` option (or `--no-fonts`) to leave Google Fonts out of the generated CSS.
 - The Themes docs page has a new Fonts section: how to turn Google Fonts off, how to host the fonts yourself, and which fonts each theme uses.
 

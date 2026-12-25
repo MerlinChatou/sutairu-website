@@ -1,6 +1,7 @@
 <script>
   import { afterNavigate } from '$app/navigation';
   import { trackEvent } from '#lib/firebase/analytics.js';
+  import { mainFont } from '#lib/fonts.js';
 
   let { children } = $props();
 
@@ -14,6 +15,10 @@
     });
   });
 </script>
+
+<svelte:head>
+  <link rel="preload" href={mainFont} as="font" type="font/woff2" crossorigin="anonymous" />
+</svelte:head>
 
 
 {@render children()}

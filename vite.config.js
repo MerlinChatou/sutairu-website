@@ -4,9 +4,11 @@ import adapter from '@sveltejs/adapter-node';
 import { mdsvex } from 'mdsvex';
 import rehypeSlug from 'rehype-slug';
 import rehypeAddClasses from 'rehype-add-classes';
+import { selfHostedFonts } from './vite-plugins/self-hosted-fonts.js';
 
 export default defineConfig({
   plugins: [
+    selfHostedFonts(),
     sveltekit({
       // SvelteKit options (previously inside kit: { ... } in svelte.config.js)
       adapter: adapter(),
