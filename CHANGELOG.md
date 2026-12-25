@@ -2,6 +2,13 @@
 
 Notable changes to the sutairu.dev website.
 
+## 1.8.0
+
+- Built with Sutairu 1.8.0: table headers take the theme's title colour, and the generated CSS no longer holds invalid rules made from ordinary words (`top: NaN%`).
+- New Numbers and Units card: what a number without a unit means for each class, with its docs page.
+- New Pointer Events card for `pe-*`, with its docs page.
+- The docs cover the new `ji-*`, `pc-*`, `jc-stretch` and `fb-full` classes, and fractions in coordinates and translations (`top-1/2`, `mv-x-1/2`).
+
 ## 1.7.0
 
 - Built with Sutairu 1.7.0: smaller CSS (theme variables are tree-shaken), input groups that take button links, one thin separator between grouped controls, and focused buttons that keep their own border colour.

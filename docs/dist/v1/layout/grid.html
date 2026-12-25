@@ -263,3 +263,115 @@
   &#x3C;div>Item 5&#x3C;/div>
 &#x3C;/div>
 </code></pre>
+<h2 class="h2">Grid Alignment</h2>
+<p>Two things can be aligned in a grid: the <strong>items</strong> inside their cells, and the <strong>whole set of tracks</strong> inside the container, when it leaves free space.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>CSS property</th>
+<th>Aligns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ji-*</code></td>
+<td><code>justify-items</code></td>
+<td>All items, horizontally in their cell</td>
+</tr>
+<tr>
+<td><code>ai-*</code></td>
+<td><code>align-items</code></td>
+<td>All items, vertically in their cell</td>
+</tr>
+<tr>
+<td><code>pi-*</code></td>
+<td><code>place-items</code></td>
+<td>All items, both ways</td>
+</tr>
+<tr>
+<td><code>js-*</code></td>
+<td><code>justify-self</code></td>
+<td>One item, horizontally in its cell</td>
+</tr>
+<tr>
+<td><code>as-*</code></td>
+<td><code>align-self</code></td>
+<td>One item, vertically in its cell</td>
+</tr>
+<tr>
+<td><code>jc-*</code></td>
+<td><code>justify-content</code></td>
+<td>The columns in the container</td>
+</tr>
+<tr>
+<td><code>ac-*</code></td>
+<td><code>align-content</code></td>
+<td>The rows in the container</td>
+</tr>
+<tr>
+<td><code>pc-*</code></td>
+<td><code>place-content</code></td>
+<td>The columns and the rows</td>
+</tr>
+</tbody>
+</table>
+<h3 class="h3">Values</h3>
+<table>
+<thead>
+<tr>
+<th>Values</th>
+<th>Classes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start</code>, <code>end</code>, <code>center</code>, <code>stretch</code>, <code>flex-start</code>, <code>flex-end</code></td>
+<td>All of them</td>
+</tr>
+<tr>
+<td><code>between</code>, <code>around</code>, <code>evenly</code></td>
+<td><code>jc-*</code>, <code>ac-*</code>, <code>pc-*</code> (<code>ac-*</code> has no <code>flex-start</code> or <code>flex-end</code>)</td>
+</tr>
+<tr>
+<td><code>self-start</code>, <code>self-end</code>, <code>baseline</code></td>
+<td><code>ji-*</code>, <code>ai-*</code>, <code>pi-*</code>, <code>as-*</code></td>
+</tr>
+<tr>
+<td><code>auto</code></td>
+<td><code>js-*</code>, <code>as-*</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>ji-*</code>, <code>pi-*</code> and <code>js-*</code> have no horizontal effect in a flex container: use <code>jc-*</code> there.</p>
+<h3 class="h3">Examples</h3>
+<p><code>ji-center</code> centers each item in its column, and <code>js-end</code> moves one of them to the right:</p>
+<div class="card p-3 ff-mono">
+  <div class="grid-y grid-cols-3 ji-center gap-2 text-white text-center hatching-gray/20 r-2">
+    <div class="p-2 bg-accent r-2">1</div>
+    <div class="p-2 bg-accent r-2">2</div>
+    <div class="p-2 bg-accent r-2 js-end">3</div>
+  </div>
+</div>
+<pre><code class="language-html">&#x3C;div class="grid-y grid-cols-3 ji-center gap-2">
+  &#x3C;div>1&#x3C;/div>
+  &#x3C;div>2&#x3C;/div>
+  &#x3C;div class="js-end">3&#x3C;/div>
+&#x3C;/div>
+</code></pre>
+<p><code>pc-center</code> centers the whole grid in its container:</p>
+<div class="card p-3 ff-mono">
+  <div class="grid-y grid-cols-[4rem_4rem] pc-center gap-2 h-160px text-white text-center hatching-gray/20 r-2">
+    <div class="p-2 bg-accent r-2">1</div>
+    <div class="p-2 bg-accent r-2">2</div>
+    <div class="p-2 bg-accent r-2">3</div>
+    <div class="p-2 bg-accent r-2">4</div>
+  </div>
+</div>
+<pre><code class="language-html">&#x3C;div class="grid-y grid-cols-[4rem_4rem] pc-center gap-2 h-160px">
+  &#x3C;div>1&#x3C;/div>
+  &#x3C;div>2&#x3C;/div>
+  &#x3C;div>3&#x3C;/div>
+  &#x3C;div>4&#x3C;/div>
+&#x3C;/div>
+</code></pre>

@@ -243,8 +243,13 @@
 <td><code>jc-evenly</code></td>
 <td><code>justify-content: space-evenly</code></td>
 </tr>
+<tr>
+<td><code>jc-stretch</code></td>
+<td><code>justify-content: stretch</code></td>
+</tr>
 </tbody>
 </table>
+<p><code>jc-stretch</code> widens the <code>auto</code> columns of a grid. In a flex container it behaves like <code>jc-start</code>: use <code>grow-1</code> on the items instead.</p>
 <h4 class="h4">Example</h4>
 <div class="card p-3 w-fit ff-mono">
   <div class="d-flex jc-evenly w-md hatching-gray/20 b-1 b-gray/20 gap-2 r-2">
@@ -483,6 +488,11 @@
 <td><code>fb-auto</code></td>
 <td><code>flex-basis: auto;</code></td>
 <td>Uses the item's width/height or content size as the base size.</td>
+</tr>
+<tr>
+<td><code>fb-full</code></td>
+<td><code>flex-basis: 100%;</code></td>
+<td>Takes the full main size of the container.</td>
 </tr>
 <tr>
 <td><code>fb-max</code></td>

@@ -65,6 +65,8 @@
   import ListStyleCard from "./components/Cards/ListStyleCard.svelte";
   import OverflowWrapCard from "./components/Cards/OverflowWrapCard.svelte";
   import HyphensCard from "./components/Cards/HyphensCard.svelte";
+  import NumbersCard from "./components/Cards/NumbersCard.svelte";
+  import PointerEventsCard from "./components/Cards/PointerEventsCard.svelte";
 
   import DocumentationModal from "./components/DocumentationModal.svelte";
   import Toaster from "./components/Toaster.svelte";
@@ -173,6 +175,7 @@
     <ColorSchemeCard />
     <ThemesCard />
     <VariantModifierCard />
+    <NumbersCard />
     <HeadingCard />
     <TextColorsCard />
     <BackgroundColorCard />
@@ -211,6 +214,7 @@
     <GapCard />
     <TooltipCard />
     <CursorCard />
+    <PointerEventsCard />
     <PositionCard />
     <AspectRatioCard />
     <RotationCard />

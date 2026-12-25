@@ -5,6 +5,7 @@
 <ul>
 <li><strong>Axes:</strong> Use <code>x</code> for horizontal movement and <code>y</code> for vertical movement. Leave the axis out (e.g., <code>mv-20</code>) to apply to both <code>x</code> and <code>y</code>.</li>
 <li><strong>Default Unit:</strong> If no unit is explicitly provided, the framework defaults to <code>px</code>. Supported units include <code>px</code>, <code>rem</code>, <code>%</code>, and <code>em</code>.</li>
+<li><strong>Fractions:</strong> A fraction is a share of the element's own size: <code>mv-x-1/2</code> moves it by half its width.</li>
 <li><strong>Middle Alignment Shorthand:</strong> Use the keyword <code>middle</code> to instantly offset an element by <code>-50%</code>. This is ideal for perfect absolute centering.</li>
 </ul>
 <table>
@@ -30,6 +31,11 @@
 <td><code>mv-2px</code></td>
 <td><code>--su-tr-x: 2px;&#x3C;br>--su-tr-y: 2px;</code></td>
 <td><code>transform: translateX(2px) translateY(2px) ...;</code></td>
+</tr>
+<tr>
+<td><code>mv-x-1/2</code></td>
+<td><code>--su-tr-x: 50%;</code></td>
+<td><code>transform: translateX(50%) ...;</code></td>
 </tr>
 <tr>
 <td><code>mv-middle</code></td>

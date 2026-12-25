@@ -1,0 +1,97 @@
+<h1 class="h1">Pointer Events</h1>
+<p>Utilities for choosing whether an element reacts to the mouse, touch and pen, and, for SVG shapes, which part of the shape reacts.</p>
+<h2 class="h2">Core Utilities</h2>
+<table>
+<thead>
+<tr>
+<th>Utility Class</th>
+<th>CSS Declaration</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pe-auto</code></td>
+<td><code>pointer-events: auto;</code></td>
+<td>Default behavior.</td>
+</tr>
+<tr>
+<td><code>pe-none</code></td>
+<td><code>pointer-events: none;</code></td>
+<td>The element ignores the pointer: clicks and hovers go to what is behind it.</td>
+</tr>
+</tbody>
+</table>
+<p><code>pe-none</code> also applies to the children, unless they set <code>pe-auto</code>. It does not stop the keyboard: a link or a button can still be focused and activated with it.</p>
+<div class="card w-fit flex-x p-3 gap-2">
+<button class="btn btn-primary pe-auto">pe-auto</button>
+<button class="btn btn-primary pe-none">pe-none</button>
+</div>
+<pre><code class="language-html">&#x3C;button class="btn btn-primary pe-auto">pe-auto&#x3C;/button>
+&#x3C;button class="btn btn-primary pe-none">pe-none&#x3C;/button>
+</code></pre>
+<h2 class="h2">SVG Shapes</h2>
+<p>These values only make a difference on SVG elements. The class names are lowercase with hyphens, even where the CSS value has capitals.</p>
+<table>
+<thead>
+<tr>
+<th>Utility Class</th>
+<th>CSS Declaration</th>
+<th>The shape reacts on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pe-visible-painted</code></td>
+<td><code>pointer-events: visiblePainted;</code></td>
+<td>Its fill and stroke, where they are painted. Same as <code>pe-auto</code>.</td>
+</tr>
+<tr>
+<td><code>pe-visible-fill</code></td>
+<td><code>pointer-events: visibleFill;</code></td>
+<td>Its inside, even with <code>fill="none"</code>.</td>
+</tr>
+<tr>
+<td><code>pe-visible-stroke</code></td>
+<td><code>pointer-events: visibleStroke;</code></td>
+<td>Its outline, even with <code>stroke="none"</code>.</td>
+</tr>
+<tr>
+<td><code>pe-visible</code></td>
+<td><code>pointer-events: visible;</code></td>
+<td>Its inside and outline, painted or not.</td>
+</tr>
+<tr>
+<td><code>pe-painted</code></td>
+<td><code>pointer-events: painted;</code></td>
+<td>Like <code>pe-visible-painted</code>, even when the shape is hidden with <code>v-hidden</code>.</td>
+</tr>
+<tr>
+<td><code>pe-fill</code></td>
+<td><code>pointer-events: fill;</code></td>
+<td>Like <code>pe-visible-fill</code>, even when hidden.</td>
+</tr>
+<tr>
+<td><code>pe-stroke</code></td>
+<td><code>pointer-events: stroke;</code></td>
+<td>Like <code>pe-visible-stroke</code>, even when hidden.</td>
+</tr>
+<tr>
+<td><code>pe-all</code></td>
+<td><code>pointer-events: all;</code></td>
+<td>Like <code>pe-visible</code>, even when hidden.</td>
+</tr>
+</tbody>
+</table>
+<p>Move the pointer over each circle: the cursor changes where the shape reacts. The first circle has no fill, so only its outline reacts. The second reacts inside too.</p>
+<div class="card w-fit flex-x p-3 gap-4">
+<svg class="w-80px h-80px" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="8"><circle class="cur-pointer pe-visible-painted" cx="40" cy="40" r="32"/></svg>
+<svg class="w-80px h-80px" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="8"><circle class="cur-pointer pe-visible-fill" cx="40" cy="40" r="32"/></svg>
+</div>
+<pre><code class="language-html">&#x3C;svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="8">
+  &#x3C;circle class="cur-pointer pe-visible-painted" cx="40" cy="40" r="32"/>
+&#x3C;/svg>
+&#x3C;svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="8">
+  &#x3C;circle class="cur-pointer pe-visible-fill" cx="40" cy="40" r="32"/>
+&#x3C;/svg>
+</code></pre>

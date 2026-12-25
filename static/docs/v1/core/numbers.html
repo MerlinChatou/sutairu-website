@@ -1,0 +1,110 @@
+<h1 class="h1">Numbers and Units</h1>
+<p>Many classes end with a number. Written with a unit, it means what it says: <code>w-20px</code> is <code>20px</code>, <code>top-2rem</code> is <code>2rem</code>. A bare number, without a unit, takes the unit that suits the property.</p>
+<h2 class="h2">Bare Numbers</h2>
+<table>
+<thead>
+<tr>
+<th>Bare number</th>
+<th>Classes</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steps of <code>0.25rem</code></td>
+<td>Spacing <code>p-</code> <code>m-</code> <code>gap-</code>, sizes <code>w-</code> <code>h-</code> <code>min-w-</code> <code>max-w-</code> <code>min-h-</code> <code>max-h-</code>, corners <code>r-</code>, text size <code>fs-</code></td>
+<td><code>p-4</code> => <code>1rem</code></td>
+</tr>
+<tr>
+<td>Percentage</td>
+<td>Offsets <code>top-</code> <code>right-</code> <code>bottom-</code> <code>left-</code> <code>inset-</code></td>
+<td><code>top-4</code> => <code>4%</code></td>
+</tr>
+<tr>
+<td>Pixels</td>
+<td>Borders <code>b-</code>, outlines <code>ol-</code>, underlines <code>td-w-</code> <code>td-y-</code>, translation <code>mv-</code>, <code>fb-</code>, <code>grid-fit-</code> <code>grid-fill-</code>, <code>blur-</code>, patterns <code>pw-</code> <code>pp-</code></td>
+<td><code>b-2</code> => <code>2px</code></td>
+</tr>
+<tr>
+<td>Hundredths of an <code>em</code></td>
+<td>Letter spacing <code>ls-</code></td>
+<td><code>ls-5</code> => <code>0.05em</code></td>
+</tr>
+<tr>
+<td>Degrees</td>
+<td><code>rot-</code>, <code>hue-rotate-</code>, pattern angle <code>pa-</code></td>
+<td><code>rot-45</code> => <code>45deg</code></td>
+</tr>
+<tr>
+<td>Milliseconds</td>
+<td><code>tr-*</code>, <code>anim-dur-</code></td>
+<td><code>anim-dur-200</code> => <code>200ms</code></td>
+</tr>
+<tr>
+<td>The number itself</td>
+<td><code>lh-</code> <code>z-</code> <code>order-</code> <code>grow-</code> <code>shrink-</code> <code>fw-</code> <code>ar-</code></td>
+<td><code>lh-1.5</code> => <code>1.5</code></td>
+</tr>
+</tbody>
+</table>
+<p>The side variants follow the same rule: <code>mt-4</code> counts like <code>m-4</code>, <code>bt-2</code> like <code>b-2</code>, <code>rt-2</code> like <code>r-2</code>.</p>
+<blockquote>
+<p>Three classes with the same number can give three sizes: <code>w-4</code> is <code>1rem</code>, <code>mv-x-4</code> is <code>4px</code> and <code>top-4</code> is <code>4%</code>. When in doubt, write the unit.</p>
+</blockquote>
+<h2 class="h2">Fractions</h2>
+<table>
+<thead>
+<tr>
+<th>A fraction means</th>
+<th>Classes</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A percentage</td>
+<td>Sizes, offsets, <code>r-</code>, <code>mv-</code>, <code>fb-</code>, <code>pw-</code>, <code>pp-</code></td>
+<td><code>w-1/2</code> => <code>50%</code></td>
+</tr>
+<tr>
+<td>A part of a step</td>
+<td><code>p-</code> <code>m-</code> <code>gap-</code> <code>fs-</code></td>
+<td><code>p-1/2</code> => <code>0.125rem</code></td>
+</tr>
+<tr>
+<td>A part of a turn</td>
+<td><code>rot-</code>, <code>pa-</code></td>
+<td><code>rot-1/4</code> => <code>0.25turn</code></td>
+</tr>
+</tbody>
+</table>
+<p>With a unit, a fraction is a plain number: <code>w-1/2rem</code> is <code>0.5rem</code>.</p>
+<h2 class="h2">Factors and Percentages</h2>
+<p>Scale, opacity and filters accept both a factor (<code>0.5</code>) and a percentage (<code>50</code>). The size of the number decides which one it is:</p>
+<table>
+<thead>
+<tr>
+<th>Classes</th>
+<th>Factor</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sc-</code></td>
+<td>Whole numbers up to <code>10</code>, all decimals: <code>sc-2</code> => <code>2</code>, <code>sc-1.5</code> => <code>1.5</code></td>
+<td>Whole numbers from <code>11</code>: <code>sc-110</code> => <code>1.1</code></td>
+</tr>
+<tr>
+<td><code>brightness-</code> <code>contrast-</code> <code>saturate-</code></td>
+<td>Up to <code>3</code>: <code>brightness-1.5</code> => <code>1.5</code></td>
+<td>Above <code>3</code>: <code>brightness-150</code> => <code>1.5</code></td>
+</tr>
+<tr>
+<td><code>opacity-</code> <code>grayscale-</code> <code>invert-</code> <code>sepia-</code></td>
+<td>Up to <code>1</code>: <code>opacity-0.5</code> => <code>0.5</code></td>
+<td>Above <code>1</code>: <code>opacity-50</code> => <code>0.5</code></td>
+</tr>
+</tbody>
+</table>
+<p>Watch the limits: <code>sc-10</code> is ten times larger, while <code>sc-11</code> is <code>0.11</code>. Likewise, <code>opacity-1</code> is fully opaque and <code>opacity-2</code> is almost invisible. For a small percentage, write the factor: <code>opacity-0.01</code>.</p>
