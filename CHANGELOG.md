@@ -2,6 +2,11 @@
 
 Notable changes to the sutairu.dev website.
 
+## 1.9.0
+
+- Built with Sutairu 1.9.0, which adds the `fonts: false` option (or `--no-fonts`) to leave Google Fonts out of the generated CSS.
+- The Themes docs page has a new Fonts section: how to turn Google Fonts off, how to host the fonts yourself, and which fonts each theme uses.
+
 ## 1.8.1
 
 - Built with Sutairu 1.8.1: table cells have a readable line height, so the lines and inline code of a wrapped cell no longer overlap in the docs pages.
