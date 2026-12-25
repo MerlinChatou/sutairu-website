@@ -11148,6 +11148,10 @@ select.input:hover {
   background-color: color-mix(in oklch, var(--su-gray), #fff 60%);
 }
 
+.lh-1\.75 {
+  line-height: 1.75;
+}
+
 .w-xl {
   width: 64rem;
 }

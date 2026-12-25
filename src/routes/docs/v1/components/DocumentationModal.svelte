@@ -71,6 +71,10 @@
     // Remove the title from body
     titleEl.remove();
 
+    // Tables inherit line-height: 1 from body, so code on wrapped lines overlaps.
+    // Direct children only: tables inside the live demos keep their own style.
+    bodyContentEl.querySelectorAll(":scope > table").forEach((table) => table.classList.add("lh-1.75"));
+
     // Show the modal content
     isLoading = false;
     isFailing = false;
