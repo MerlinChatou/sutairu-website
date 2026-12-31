@@ -50,7 +50,7 @@
     </div>
     <div class="flex-x ai-center gap-2">
       <label for="icon-{format}-size" class="fs-sm">Custom:</label>
-      <div class="input-group max-w-16rem" class:invalid={!sizeIsValid}>
+      <div class="input-group" class:invalid={!sizeIsValid}>
         <input
           id="icon-{format}-size"
           type="number"
