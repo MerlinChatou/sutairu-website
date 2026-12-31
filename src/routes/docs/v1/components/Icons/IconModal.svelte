@@ -3,14 +3,36 @@
   import IconDetails from "./IconDetails.svelte";
   import HtmlSnippet from "./HtmlSnippet.svelte";
   import SvgSnippet from "./SvgSnippet.svelte";
+  import IconDownload from "./IconDownload.svelte";
   import { iconUri } from "../../lib/icons/SearchEngine.js";
   import { getCategoryByName } from "../../lib/icons/SearchEngine.js";
 
   // Get current version
   let modal;
   let icon = $state({ name: "", path: "" });
-  // Reference to bind the <code> DOM element
-  
+
+  const TABS = ["html", "svg", "png", "jpg"];
+  let tab = $state("html");
+  let tabButtons = $state([]);
+
+  // Download options, kept from one tab and one icon to the next
+  let options = $state({ color: "#000000", background: "#ffffff", size: 256 });
+
+  // Arrow keys, Home and End move between the tabs
+  function handleTabKeydown(event) {
+    const current = TABS.indexOf(tab);
+    const target = {
+      ArrowRight: (current + 1) % TABS.length,
+      ArrowLeft: (current - 1 + TABS.length) % TABS.length,
+      Home: 0,
+      End: TABS.length - 1,
+    }[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    tab = TABS[target];
+    tabButtons[target].focus();
+  }
+
   // Populate the modal on opening
   onMount(() => {
     modal.addEventListener("onModalOpen", populateModal);
@@ -42,16 +64,36 @@
       </div>
       <div class="body flex-y gap-4 p-4">
         <IconDetails {icon} />
-        <div class="flex-y">
-          <span class="pb-1 fs-sm">HTML</span>
-          <HtmlSnippet name={icon.name} />
+
+        <div class="input-group" role="tablist" aria-label="Icon formats">
+          {#each TABS as format, index (format)}
+            <button
+              type="button"
+              role="tab"
+              id="icon-tab-{format}"
+              class="btn grow-1"
+              class:btn-primary={tab === format}
+              class:btn-neutral={tab !== format}
+              aria-selected={tab === format}
+              aria-controls="icon-panel"
+              tabindex={tab === format ? 0 : -1}
+              bind:this={tabButtons[index]}
+              onclick={() => (tab = format)}
+              onkeydown={handleTabKeydown}>{format.toUpperCase()}</button
+            >
+          {/each}
         </div>
 
-        <div class="flex-y">
-          <span class="pb-1 fs-sm">SVG</span>
-          <SvgSnippet name={icon.name} />
+        <div id="icon-panel" role="tabpanel" aria-labelledby="icon-tab-{tab}" class="flex-y gap-4">
+          {#if tab === "html"}
+            <HtmlSnippet name={icon.name} />
+          {:else}
+            <IconDownload name={icon.name} format={tab} bind:options />
+            {#if tab === "svg"}
+              <SvgSnippet name={icon.name} />
+            {/if}
+          {/if}
         </div>
-
       </div>
       <div class="footer text-right">
         <button data-close-modal class="btn btn-neutral">Close</button>
