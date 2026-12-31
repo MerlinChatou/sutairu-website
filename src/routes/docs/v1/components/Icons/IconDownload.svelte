@@ -26,19 +26,38 @@
   }
 </script>
 
-<div class="flex-y gap-3">
-  <div class="d-grid gap-3 sm:grid-cols-2">
-    <ColorField id="icon-{format}-color" label="Color" bind:value={options.color} />
-    {#if format === "jpg"}
-      <ColorField id="icon-{format}-background" label="Background" bind:value={options.background} />
-    {/if}
-    <div>
-      <label for="icon-{format}-size" class="input-label fs-sm">Size</label>
-      <div class="input-group mt-1" class:invalid={!sizeIsValid}>
+<div class="flex-y gap-5">
+  <ColorField id="icon-{format}-color" label="Icon color" bind:value={options.color} />
+  {#if format === "jpg"}
+    <ColorField id="icon-{format}-background" label="Background color" bind:value={options.background} />
+  {/if}
+  {#if !color || (format === "jpg" && !background)}
+    <p class="m-0 fs-sm text-red">Write colors in hexadecimal, like #3b82f6.</p>
+  {/if}
+
+  <div class="flex-y gap-2">
+    <span class="fs-sm fw-medium">Icon size</span>
+    <div class="d-grid grid-cols-3 sm:grid-cols-6 gap-2" role="group" aria-label="Common sizes">
+      {#each SIZES as size (size)}
+        <button
+          type="button"
+          class="border r-2 px-1 py-3 fs-xs text-body text-nowrap text-center cur-pointer tr-colors hover:b-accent/60"
+          class:b-accent={options.size === size}
+          class:bg-subtle={options.size === size}
+          class:fw-bold={options.size === size}
+          class:bg-transparent={options.size !== size}
+          aria-pressed={options.size === size}
+          onclick={() => (options.size = size)}>{size} × {size}</button
+        >
+      {/each}
+    </div>
+    <div class="flex-x ai-center gap-2">
+      <label for="icon-{format}-size" class="fs-sm">Custom:</label>
+      <div class="input-group max-w-16rem" class:invalid={!sizeIsValid}>
         <input
           id="icon-{format}-size"
           type="number"
-          class="input h-2rem"
+          class="input ff-mono"
           min={MIN_SIZE}
           max={MAX_SIZE}
           step="1"
@@ -48,35 +67,16 @@
         <span class="bg-subtle">px</span>
       </div>
     </div>
+    {#if !sizeIsValid}
+      <p class="m-0 fs-sm text-red">Choose a whole size from {MIN_SIZE} to {MAX_SIZE} px.</p>
+    {/if}
   </div>
 
-  <div class="flex-x fw-wrap gap-1" role="group" aria-label="Common sizes">
-    {#each SIZES as size (size)}
-      <button
-        type="button"
-        class="btn fs-xs px-2 py-1"
-        class:btn-primary={options.size === size}
-        class:btn-neutral={options.size !== size}
-        aria-pressed={options.size === size}
-        onclick={() => (options.size = size)}>{size}</button
-      >
-    {/each}
-  </div>
-
-  {#if !sizeIsValid}
-    <p class="m-0 fs-sm text-red">Choose a whole size from {MIN_SIZE} to {MAX_SIZE} px.</p>
-  {/if}
-  {#if !color || (format === "jpg" && !background)}
-    <p class="m-0 fs-sm text-red">Write colors in hexadecimal, like #3b82f6.</p>
-  {/if}
+  <button type="button" class="btn btn-primary w-full gap-2 py-3" disabled={!isValid} onclick={handleDownload}>
+    <i class="icon i-download-solid fs-xl"></i>
+    Download {format.toUpperCase()}
+  </button>
   {#if error}
     <p class="m-0 fs-sm text-red" role="alert">{error}</p>
   {/if}
-
-  <div class="flex-x jc-end">
-    <button type="button" class="btn btn-primary gap-2" disabled={!isValid} onclick={handleDownload}>
-      <i class="icon i-download"></i>
-      Download {format.toUpperCase()}
-    </button>
-  </div>
 </div>
