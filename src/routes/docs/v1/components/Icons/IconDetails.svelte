@@ -17,9 +17,10 @@
         {#if background}
           <rect width="24" height="24" fill={background} />
         {:else if transparent}
+          <!-- Mid grays in dark mode: easy on the eyes, and black icons stay visible -->
           <pattern id="icon-transparency" width="3" height="3" patternUnits="userSpaceOnUse">
-            <path fill="#fff" d="M0 0h3v3H0z" />
-            <path fill="#ddd" d="M0 0h1.5v1.5H0zM1.5 1.5H3V3H1.5z" />
+            <path class="text-white dark:text-gray-500" fill="currentColor" d="M0 0h3v3H0z" />
+            <path class="text-gray-100 dark:text-gray-600" fill="currentColor" d="M0 0h1.5v1.5H0zM1.5 1.5H3V3H1.5z" />
           </pattern>
           <rect width="24" height="24" fill="url(#icon-transparency)" />
         {/if}
