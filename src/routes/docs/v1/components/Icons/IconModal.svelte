@@ -6,6 +6,7 @@
   import IconDownload from "./IconDownload.svelte";
   import { iconUri } from "../../lib/icons/SearchEngine.js";
   import { getCategoryByName } from "../../lib/icons/SearchEngine.js";
+  import { normalizeHex } from "../../lib/icons/exportIcon.js";
 
   // Get current version
   let modal;
@@ -17,6 +18,13 @@
 
   // Download options, kept from one tab and one icon to the next
   let options = $state({ color: "#000000", background: "#ffffff", size: 256 });
+
+  // The preview shows the file of the selected tab; HTML keeps the theme accent
+  let preview = $derived({
+    color: tab === "html" ? null : normalizeHex(options.color),
+    background: tab === "jpg" ? normalizeHex(options.background) : null,
+    transparent: tab === "svg" || tab === "png",
+  });
 
   // Arrow keys, Home and End move between the tabs
   function handleTabKeydown(event) {
@@ -63,7 +71,7 @@
         <button type="button" class="btn-close" data-close-modal aria-label="Close"></button>
       </div>
       <div class="body flex-y gap-4 p-4">
-        <IconDetails {icon} />
+        <IconDetails {icon} {...preview} />
 
         <div class="flex-x" role="tablist" aria-label="Icon formats">
           {#each TABS as format, index (format)}

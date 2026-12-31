@@ -1,13 +1,29 @@
 <script>
-  import { iconOverlayUri } from "../../lib/icons/SearchEngine.js";
+  import { iconOverlayUri, iconPath } from "../../lib/icons/SearchEngine.js";
 
   // Accept the icon prop using $props(), with a fallback default value
-  let { icon = { name: "Loading...", path: "" } } = $props();
+  // color: fill of the icon, the theme accent when null
+  // background: color behind the icon, if any
+  // transparent: show a checkerboard behind the icon
+  let { icon = { name: "Loading...", path: "" }, color = null, background = null, transparent = false } = $props();
 </script>
 
 <div class="card p-2">
   <div class="stack w-full max-w-300px ar-1 mx-auto group">
     {#if icon.path}
+
+      <!-- Background -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-full" aria-hidden="true">
+        {#if background}
+          <rect width="24" height="24" fill={background} />
+        {:else if transparent}
+          <pattern id="icon-transparency" width="3" height="3" patternUnits="userSpaceOnUse">
+            <path fill="#fff" d="M0 0h3v3H0z" />
+            <path fill="#ddd" d="M0 0h1.5v1.5H0zM1.5 1.5H3V3H1.5z" />
+          </pattern>
+          <rect width="24" height="24" fill="url(#icon-transparency)" />
+        {/if}
+      </svg>
 
       <!-- Grid overlay -->
       <div class="w-full border opacity-0 group-hover:opacity-70 tr-opacity-750">
@@ -20,7 +36,9 @@
       </div>
       
       <!-- Icon display -->
-      <i class="icon dynamic-icon text-accent/60 w-full" style:--icon-path={icon.path}></i>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-full text-accent/60" role="img" aria-label={icon.name}>
+        <path d={iconPath(icon.name)} fill={color ?? "currentColor"} />
+      </svg>
       
       <!-- Icon overlay -->
       <i

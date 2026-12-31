@@ -73,20 +73,7 @@
     <p class="m-0 fs-sm text-red" role="alert">{error}</p>
   {/if}
 
-  <div class="flex-x ai-center jc-between gap-3">
-    <!-- Preview of the file: a checkerboard stands for transparency, only JPG has a background -->
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-48px h-48px border r-1" role="img" aria-label="Preview">
-      {#if format === "jpg"}
-        <rect width="24" height="24" fill={background ?? "none"} />
-      {:else}
-        <pattern id="icon-transparency" width="6" height="6" patternUnits="userSpaceOnUse">
-          <path fill="#fff" d="M0 0h6v6H0z" />
-          <path fill="#bbb" d="M0 0h3v3H0zM3 3h3v3H3z" />
-        </pattern>
-        <rect width="24" height="24" fill="url(#icon-transparency)" />
-      {/if}
-      <path d={path} fill={color ?? "none"} />
-    </svg>
+  <div class="flex-x jc-end">
     <button type="button" class="btn btn-primary gap-2" disabled={!isValid} onclick={handleDownload}>
       <i class="icon i-download"></i>
       Download {format.toUpperCase()}
