@@ -51,7 +51,7 @@
 </script>
 
 <div class="flex-y gap-2">
-  <label for={id} class="fs-sm fw-medium">{label}</label>
+  <label for={id} class="fs-sm mt-4 fw-bold">{label}</label>
   <div class="input-group" class:invalid={!hex}>
     <!-- The picker only accepts #rrggbb -->
     <input
@@ -61,8 +61,11 @@
       value={hex ?? "#000000"}
       oninput={(event) => (value = event.currentTarget.value)}
     />
-    <input {id} type="text" class="input ff-mono" autocomplete="off" spellcheck="false" aria-invalid={!hex} bind:value />
+    <input {id} type="text" class="input ff-mono" autocomplete="off" spellcheck="false" aria-invalid={!hex} aria-describedby={hex ? undefined : `${id}-error`} bind:value />
   </div>
+  {#if !hex}
+    <p id="{id}-error" class="m-0 fs-sm text-red">Write colors in hexadecimal, like #3b82f6.</p>
+  {/if}
   <!-- One row of colors, one row of grays -->
   <div class="flex-y gap-2" role="group" aria-label="{label} presets">
     {#each [COLORS, GRAYS] as group, groupIndex (groupIndex)}

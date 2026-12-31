@@ -31,12 +31,9 @@
   {#if format === "jpg"}
     <ColorField id="icon-{format}-background" label="Background color" bind:value={options.background} />
   {/if}
-  {#if !color || (format === "jpg" && !background)}
-    <p class="m-0 fs-sm text-red">Write colors in hexadecimal, like #3b82f6.</p>
-  {/if}
 
   <div class="flex-y gap-2">
-    <span class="fs-sm fw-medium">Icon size</span>
+    <span class="fs-sm mt-4 fw-bold">Icon size</span>
     <div class="d-grid grid-cols-3 sm:grid-cols-6 gap-2" role="group" aria-label="Common sizes">
       {#each SIZES as size (size)}
         <button
@@ -72,7 +69,7 @@
     {/if}
   </div>
 
-  <button type="button" class="btn btn-primary w-full gap-2 py-3" disabled={!isValid} onclick={handleDownload}>
+  <button type="button" class="btn btn-primary w-full gap-2 mt-4 py-3" disabled={!isValid} onclick={handleDownload}>
     <i class="icon i-download-solid fs-xl"></i>
     Download {format.toUpperCase()}
   </button>
