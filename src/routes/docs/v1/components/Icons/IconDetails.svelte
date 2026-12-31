@@ -8,7 +8,9 @@
 <div class="card p-2">
   <div class="stack w-full max-w-300px ar-1 mx-auto group">
     {#if icon.path}
-      <div class="w-full border opacity-0 group-hover:opacity-70 tr-opacity-1000">
+
+      <!-- Grid overlay -->
+      <div class="w-full border opacity-0 group-hover:opacity-70 tr-opacity-750">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"
           ><path
             style="fill:none;stroke:CurrentColor;stroke-width:0.8;stroke-opacity:1;"
@@ -16,9 +18,13 @@
           /></svg
         >
       </div>
+      
+      <!-- Icon display -->
       <i class="icon dynamic-icon text-accent/60 w-full" style:--icon-path={icon.path}></i>
+      
+      <!-- Icon overlay -->
       <i
-        class="icon dynamic-icon w-full text-black dark:text-white opacity-0 group-hover:opacity-50 tr-opacity-1000"
+        class="icon dynamic-icon w-full text-black dark:text-white opacity-0 group-hover:opacity-50 tr-opacity-750"
         style:--icon-path={iconOverlayUri(icon.name)}
       ></i>
     {:else}

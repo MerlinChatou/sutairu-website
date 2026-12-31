@@ -65,15 +65,17 @@
       <div class="body flex-y gap-4 p-4">
         <IconDetails {icon} />
 
-        <div class="input-group" role="tablist" aria-label="Icon formats">
+        <div class="flex-x" role="tablist" aria-label="Icon formats">
           {#each TABS as format, index (format)}
             <button
               type="button"
               role="tab"
               id="icon-tab-{format}"
-              class="btn grow-1"
-              class:btn-primary={tab === format}
-              class:btn-neutral={tab !== format}
+              class="grow-1 py-2 bg-transparent bb-2 fs-sm fw-medium text-center cur-pointer tr-colors hover:text-accent"
+              class:b-accent={tab === format}
+              class:text-accent={tab === format}
+              class:b-subtle={tab !== format}
+              class:text-body={tab !== format}
               aria-selected={tab === format}
               aria-controls="icon-panel"
               tabindex={tab === format ? 0 : -1}
