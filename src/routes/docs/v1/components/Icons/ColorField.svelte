@@ -50,7 +50,7 @@
   });
 </script>
 
-<div class="flex-y gap-2">
+<div class="flex-y gap-3">
   <label for={id} class="fs-sm mt-4 fw-bold">{label}</label>
   <div class="input-group" class:invalid={!hex}>
     <!-- The picker only accepts #rrggbb -->

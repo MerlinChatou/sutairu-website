@@ -32,7 +32,7 @@
     <ColorField id="icon-{format}-background" label="Background color" bind:value={options.background} />
   {/if}
 
-  <div class="flex-y gap-2">
+  <div class="flex-y gap-3">
     <span class="fs-sm mt-4 fw-bold">Icon size</span>
     <div class="d-grid grid-cols-3 sm:grid-cols-6 gap-2" role="group" aria-label="Common sizes">
       {#each SIZES as size (size)}
@@ -48,7 +48,7 @@
         >
       {/each}
     </div>
-    <div class="flex-x ai-center gap-2">
+    <div class="flex-x ai-center gap-3">
       <label for="icon-{format}-size" class="fs-sm">Custom:</label>
       <div class="input-group" class:invalid={!sizeIsValid}>
         <input
