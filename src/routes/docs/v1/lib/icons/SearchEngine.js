@@ -3,7 +3,7 @@ import iconsData from "@merlin-chatou/sutairu/icons-data";
 import iconsMeta from "@merlin-chatou/sutairu/icons-meta";
 import { parsePath } from "#lib/utils/pathGeometry.js";
 
-const STYLE_SUFFIX = /-(solid|thin|wide-alt|wide)$/;
+const STYLE_SUFFIX = /-(solid|thin|wide)(-alt)?$/;
 
 
 export function createIconSearch({ minQueryLength = 2 } = {}) {

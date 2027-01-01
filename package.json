@@ -1,7 +1,7 @@
 {
   "name": "website",
   "private": true,
-  "version": "1.9.0",
+  "version": "1.10.0",
   "type": "module",
   "engines": {
     "node": "24.x",
@@ -34,7 +34,7 @@
     "@fontsource-variable/spline-sans-mono": "^6.0.0",
     "@fontsource/indie-flower": "^6.0.0",
     "@fontsource/pt-sans": "^6.0.0",
-    "@merlin-chatou/sutairu": "^1.9.0",
+    "@merlin-chatou/sutairu": "^1.10.0",
     "@sveltejs/adapter-node": "^6.0.5",
     "@sveltejs/kit": "^3.1.0",
     "@sveltejs/vite-plugin-svelte": "^7.0.0",
