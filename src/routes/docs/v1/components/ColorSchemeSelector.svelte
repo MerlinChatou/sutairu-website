@@ -20,6 +20,8 @@
    */
   function setCssColorScheme(status) {
     document.documentElement.setAttribute("data-color-scheme", status.current);
+    // Native parts of the page (canvas, scrollbars, form controls) follow too
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", status.current);
     currentColorScheme = status.user;
   }
 </script>
@@ -29,29 +31,32 @@
 >
   <button
     class="btn btn-primary r-pill p-1 md:px-2 fs-xs d-flex fd-row gap-1 jc-center ai-center text-center"    
-    class:active={(currentColorScheme == 'light')}     
+    data-scheme-choice="light"
+    class:selected={(currentColorScheme == 'light')}     
     onclick={() => colorScheme.setUserChoice("light")}
   >
     
-    <i class="icon i-brightness-wide-full fs-lg"></i>
+    <i class="icon i-brightness-wide-full fs-sm"></i>
     <span class="d-none md:d-block">light</span>
   </button>
 
   <button
     class="btn btn-primary r-pill p-1 md:px-2 fs-xs d-flex gap-1 fd-row ai-center"
-    class:active={(currentColorScheme == 'light dark')}
+    data-scheme-choice="light dark"
+    class:selected={(currentColorScheme == 'light dark')}
     onclick={() => colorScheme.setUserChoice("light dark")}
   >    
-    <i class="icon i-tv-wide fs-lg"></i>
+    <i class="icon i-tv-wide fs-sm"></i>
     <span class="d-none md:d-block">system</span>
   </button>
 
   <button
     class="btn btn-primary r-pill p-1 md:px-2 fs-xs d-flex gap-1 fd-row ai-center"
-    class:active={(currentColorScheme == 'dark')}
+    data-scheme-choice="dark"
+    class:selected={(currentColorScheme == 'dark')}
     onclick={() => colorScheme.setUserChoice("dark")}
   >
-    <i class="icon i-moon fs-lg"></i>
+    <i class="icon i-moon fs-sm"></i>
     <span class="d-none md:d-block">dark</span>
   </button>
 

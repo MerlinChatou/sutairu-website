@@ -3,6 +3,33 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!--
+      Applies the saved theme and color scheme before the first paint, so the
+      page never shows the default light theme first. It must stay inline and
+      above the stylesheets. The keys and attributes are the ones used by
+      docs/v1/lib/theme.js, ColorSchemeSelector.svelte and
+      @merlin-chatou/color-scheme (checked by tests/first-paint.test.js).
+    -->
+    <script>
+      (() => {
+        const root = document.documentElement;
+        let theme, choice;
+        try {
+          theme = localStorage.getItem("theme");
+          choice = localStorage.getItem("merlin-chatou-color-scheme");
+        } catch {
+          // Storage unavailable: use the defaults
+        }
+        if (choice !== "light" && choice !== "dark") {
+          choice = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        root.dataset.theme = theme || "sutairu";
+        root.dataset.colorScheme = choice;
+        document.querySelector('meta[name="color-scheme"]').content = choice;
+      })();
+    </script>
 
     <link
       rel="icon"
@@ -22,5 +49,26 @@
   </head>
   <body data-sveltekit-preload-data="hover">
     <div style="display: contents">%sveltekit.body%</div>
+    <!--
+      The server does not know the visitor's choices: show them in the navbar
+      without waiting for the app to start.
+    -->
+    <script>
+      (() => {
+        let choice;
+        try {
+          choice = localStorage.getItem("merlin-chatou-color-scheme");
+        } catch {
+          // Storage unavailable: keep "system"
+        }
+        if (choice !== "light" && choice !== "dark") choice = "light dark";
+        for (const label of document.querySelectorAll("[data-theme-label]")) {
+          label.textContent = document.documentElement.dataset.theme;
+        }
+        for (const button of document.querySelectorAll("[data-scheme-choice]")) {
+          button.classList.toggle("selected", button.dataset.schemeChoice === choice);
+        }
+      })();
+    </script>
   </body>
 </html>
