@@ -7,7 +7,7 @@ import path from "node:path";
 import { ROOT, readJson, readText, rootPackage, sutairuPackage, sutairuConfig } from "./helpers/project.js";
 
 const installed = sutairuPackage().version;
-const [major, minor] = installed.split(".");
+const [major, minor, patch] = installed.split(".");
 
 test("installed Sutairu matches the version package.json asks for", () => {
   const range = rootPackage().devDependencies["@merlin-chatou/sutairu"];
@@ -30,8 +30,13 @@ test("package-lock.json pins the installed Sutairu version", () => {
 });
 
 test("the website version follows the Sutairu version", () => {
-  assert.equal(rootPackage().version, installed);
-  assert.equal(readJson("package-lock.json").version, installed);
+  // Same major.minor. The site can have patch releases of its own (1.10.1 built
+  // with Sutairu 1.10.0), so its patch number can be ahead, never behind.
+  const { version } = rootPackage();
+  const [siteMajor, siteMinor, sitePatch] = version.split(".");
+  assert.equal(`${siteMajor}.${siteMinor}`, `${major}.${minor}`);
+  assert.ok(Number(sitePatch) >= Number(patch), `the site is ${version} but Sutairu is ${installed}`);
+  assert.equal(readJson("package-lock.json").version, version);
 });
 
 test("the docs navbar badge shows the Sutairu major.minor version", () => {
