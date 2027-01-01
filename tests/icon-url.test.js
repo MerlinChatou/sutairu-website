@@ -39,3 +39,18 @@ test("the icons that Friconix redirects under another name exist", () => {
 test("robots.txt points to the sitemap", () => {
   assert.match(readText("static/robots.txt"), /^Sitemap: https:\/\/sutairu\.dev\/sitemap\.xml$/m);
 });
+
+test("every other page in the sitemap names its canonical address", () => {
+  const pages = {
+    "/": "docs/v1/+page.svelte",
+    "/install": "docs/v1/install/+page.svelte",
+    "/playground": "docs/v1/playground/+page.svelte",
+    "/design-system": "docs/v1/design-system/+page.svelte",
+    "/legal": "legal/+page.svelte",
+  };
+  const list = readText("src/routes/sitemap.xml/+server.js").match(/const PAGES = (\[.*?\]);/s)?.[1] ?? "[]";
+  assert.deepEqual(JSON.parse(list), Object.keys(pages));
+  for (const [path, file] of Object.entries(pages)) {
+    assert.ok(readText(`src/routes/${file}`).includes(`<link rel="canonical" href={SITE_URL + "${path}"} />`), file);
+  }
+});

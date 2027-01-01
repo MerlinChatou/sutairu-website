@@ -1,5 +1,6 @@
 <script>
   import "../docs/v1/lib/generated/sutairu-v1.min.css";
+  import { SITE_URL } from "../docs/v1/lib/icons/iconUrl.js";
   import hljs from "highlight.js";
   import MarkdownContent from './content.md';
   
@@ -22,6 +23,7 @@
 		name="description"
 		content="Legal notice, disclaimer of warranty, limitation of liability, and GDPR privacy policy for sutairu.dev and the Sutairu CSS framework."
 	/>
+	<link rel="canonical" href={SITE_URL + "/legal"} />
 
 	<!-- Open Graph -->
 	<meta property="og:type" content="website" />
@@ -30,6 +32,7 @@
 		property="og:description"
 		content="Legal notice, disclaimer of warranty, limitation of liability, and GDPR privacy policy for sutairu.dev and the Sutairu CSS framework."
 	/>
+	<meta property="og:url" content={SITE_URL + "/legal"} />
 
 	<!-- Twitter / X -->
 	<meta name="twitter:card" content="summary" />

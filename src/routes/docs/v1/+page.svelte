@@ -2,6 +2,7 @@
   import { Masonry } from "@merlin-chatou/sutairu";
   import { searchState } from "./state/search.svelte.js";
   import "./lib/generated/sutairu-v1.min.css";
+  import { SITE_URL } from "./lib/icons/iconUrl.js";
 
   import Navbar from "./components/Navbar.svelte";
   import Footer from "./components/Footer.svelte";
@@ -269,6 +270,7 @@
     name="description"
     content="Lightweight, high-performance utility CSS framework designed to scan your project files and generate optimized, atomic styles in real-time."
   />
+  <link rel="canonical" href={SITE_URL + "/"} />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -277,6 +279,7 @@
     property="og:description"
     content="Lightweight, high-performance utility CSS framework designed to scan your project files and generate optimized, atomic styles in real-time."
   />
+  <meta property="og:url" content={SITE_URL + "/"} />
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary" />
