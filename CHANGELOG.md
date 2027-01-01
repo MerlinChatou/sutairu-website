@@ -2,6 +2,13 @@
 
 Notable changes to the sutairu.dev website.
 
+## 1.10.0
+
+- Built with Sutairu 1.10.0. The icon search shows 19 new icons: Markdown (`i-markdown`, `i-file-markdown`), `i-eye-slash`, `i-copyright-letter` and the digit `i-nine`, with their styles.
+- Icon search finds icons more reliably: all the styles of an icon share the same words, wrong words are fixed, and 69 icons move to a better category.
+- File type, digit and size icons show their new drawings, and `i-copyright` has its circle.
+- The icon window has HTML, SVG, PNG and JPG tabs to download an icon, with a choice of colors and size and a preview of the result.
+
 ## 1.9.0
 
 - The site serves its own fonts: visitors' browsers no longer contact Google Fonts, and the main font is preloaded so text settles sooner. The build fails if a built file points to Google Fonts again.
