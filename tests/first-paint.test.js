@@ -48,6 +48,10 @@ test("the navbar has the hooks the second script fills in", () => {
   const selector = readText("src/routes/docs/v1/components/ColorSchemeSelector.svelte");
   const choices = [...selector.matchAll(/data-scheme-choice="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(choices, ["light", "light dark", "dark"]);
+  // Both mark the chosen button with the class Sutairu styles
+  assert.equal(selector.match(/class:selected=/g)?.length, 3);
+  assert.match(html, /classList\.toggle\("selected"/);
+  assert.match(readText("src/routes/docs/v1/lib/generated/sutairu-v1.css"), /\.btn-primary\.selected/);
   assert.match(readText("src/routes/docs/v1/components/Themes/ThemeBadge.svelte"), /data-theme-label/);
   assert.ok(html.lastIndexOf("<script>") > html.indexOf("%sveltekit.body%"));
 });
