@@ -5,8 +5,10 @@
 
   let { children } = $props();
 
-  afterNavigate(({ to }) => {
+  afterNavigate(({ from, to, type }) => {
     if (!to?.url) return;
+    // Changing a parameter of the same page (the tab of an icon) is not a page view
+    if (type === "goto" && from?.url.pathname === to.url.pathname) return;
 
     trackEvent('page_view', {
       page_path: to.url.pathname + to.url.search,

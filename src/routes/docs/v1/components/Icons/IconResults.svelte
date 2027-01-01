@@ -5,6 +5,8 @@
   import { onDestroy } from "svelte";
 
   export let results = [];
+  /** @type {(name: string) => string} */
+  export let hrefOf;
   //export let iconUri;
   export let pageSize = 60;
   export let loadDelay = 150; //150;
@@ -60,9 +62,10 @@
 {#if results.length !== 0}
   <div class="">
      <!--<div class="flex-x jc-center fw-wrap gap-3 pb-5vh"> -->
-    <div class="d-grid grid-icon-container jc-center gap-3 p-3">
+    <!-- Opening an icon keeps the list where it is -->
+    <div class="d-grid grid-icon-container jc-center gap-3 p-3" data-sveltekit-reset="false">
       {#each shown as icon (icon.name)}
-      <IconCard {icon} />
+      <IconCard {icon} href={hrefOf(icon.name)} />
       <!--
       <div class="card w-100px flex-y gap-1 p-2 m-1 as-center jc-center">
           <i class="icon dynamic-icon fs-5xl" style:--icon-path={iconUri(icon.name)}></i>
