@@ -45,7 +45,7 @@
   }
 </script>
 
-<div class="modal" id="design-system-export-modal">
+<div class="modal" id="design-system-export-modal" data-close-modal>
   <div class="modal-content w-screen max-w-3xl">
     <div class="header">
       <div>
