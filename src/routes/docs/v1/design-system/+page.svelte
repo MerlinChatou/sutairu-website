@@ -9,6 +9,7 @@
 -->
 <script>
   import "../lib/generated/sutairu-v1.min.css";
+  import { SITE_URL } from "../lib/icons/iconUrl.js";
   import "./design-system.css";
   import { onMount, tick } from "svelte";
   import { page } from "$app/state";
@@ -106,6 +107,7 @@
 <svelte:head>
   <title>Sutairu design system · {capitalize($activeTheme)} theme</title>
   <meta name="description" content="The Sutairu {$activeTheme} theme as a design system: colour, typography, shape, components and sample screens." />
+  <link rel="canonical" href={SITE_URL + "/design-system"} />
 </svelte:head>
 
 <!-- Hidden copies of the theme, measured for the values shown and exported -->

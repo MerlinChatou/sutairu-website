@@ -2,6 +2,10 @@
 
 Notable changes to the sutairu.dev website.
 
+## Unreleased
+
+- Every page tells search engines its main address, so the copies under `/docs/latest` and `/docs/v1` are not indexed as separate pages.
+
 ## 1.10.0
 
 - Built with Sutairu 1.10.0. The icon search shows 19 new icons: Markdown (`i-markdown`, `i-file-markdown`), `i-eye-slash`, `i-copyright-letter` and the digit `i-nine`, with their styles.

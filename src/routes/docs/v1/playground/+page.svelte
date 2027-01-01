@@ -1,5 +1,6 @@
 <script>
   import "../lib/generated/sutairu-v1.min.css";
+  import { SITE_URL } from "../lib/icons/iconUrl.js";
   import { compileCSS } from "@merlin-chatou/sutairu/compiler";
   import Navbar from "../components/Navbar.svelte";
   import Footer from "../components/Footer.svelte";
@@ -103,6 +104,7 @@
 		name="description"
 		content="Test and preview Sutairu utility classes, themes, and color schemes interactively in the live playground."
 	/>
+	<link rel="canonical" href={SITE_URL + "/playground"} />
 
 	<!-- Open Graph -->
 	<meta property="og:type" content="website" />
@@ -111,6 +113,7 @@
 		property="og:description"
 		content="Test and preview Sutairu utility classes, themes, and color schemes interactively in the live playground."
 	/>
+	<meta property="og:url" content={SITE_URL + "/playground"} />
 
 	<!-- Twitter / X -->
 	<meta name="twitter:card" content="summary" />

@@ -1,5 +1,6 @@
 <script>
   import "../lib/generated/sutairu-v1.min.css";
+  import { SITE_URL } from "../lib/icons/iconUrl.js";
   import hljs from "highlight.js";
   import MarkdownContent from './content.md';
   
@@ -22,6 +23,7 @@
 		name="description"
 		content="Install Sutairu via npm and configure the on-demand CLI scanner to generate lightweight, atomic utility CSS for your project."
 	/>
+	<link rel="canonical" href={SITE_URL + "/install"} />
 
 	<!-- Open Graph -->
 	<meta property="og:type" content="website" />
@@ -30,6 +32,7 @@
 		property="og:description"
 		content="Install Sutairu via npm and configure the on-demand CLI scanner to generate lightweight, atomic utility CSS for your project."
 	/>
+	<meta property="og:url" content={SITE_URL + "/install"} />
 
 	<!-- Twitter / X -->
 	<meta name="twitter:card" content="summary" />
