@@ -5,6 +5,7 @@ Notable changes to the sutairu.dev website.
 ## Unreleased
 
 - Every page tells search engines its main address, so the copies under `/docs/latest` and `/docs/v1` are not indexed as separate pages.
+- Pages open directly in the chosen theme and color scheme, without showing the light default theme first.
 
 ## 1.10.0
 

@@ -20,6 +20,8 @@
    */
   function setCssColorScheme(status) {
     document.documentElement.setAttribute("data-color-scheme", status.current);
+    // Native parts of the page (canvas, scrollbars, form controls) follow too
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", status.current);
     currentColorScheme = status.user;
   }
 </script>
@@ -29,6 +31,7 @@
 >
   <button
     class="btn btn-primary r-pill p-1 md:px-2 fs-xs d-flex fd-row gap-1 jc-center ai-center text-center"    
+    data-scheme-choice="light"
     class:active={(currentColorScheme == 'light')}     
     onclick={() => colorScheme.setUserChoice("light")}
   >
@@ -39,6 +42,7 @@
 
   <button
     class="btn btn-primary r-pill p-1 md:px-2 fs-xs d-flex gap-1 fd-row ai-center"
+    data-scheme-choice="light dark"
     class:active={(currentColorScheme == 'light dark')}
     onclick={() => colorScheme.setUserChoice("light dark")}
   >    
@@ -48,6 +52,7 @@
 
   <button
     class="btn btn-primary r-pill p-1 md:px-2 fs-xs d-flex gap-1 fd-row ai-center"
+    data-scheme-choice="dark"
     class:active={(currentColorScheme == 'dark')}
     onclick={() => colorScheme.setUserChoice("dark")}
   >
