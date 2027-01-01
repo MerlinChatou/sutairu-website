@@ -3,7 +3,7 @@
   import ThemeButtons from "../Themes/ThemeButtons.svelte";
 </script>
 
-<div class="modal no-blur" id="themes-picker-modal">
+<div class="modal no-blur" id="themes-picker-modal" data-close-modal>
   <div class="modal-content w-screen max-w-600px">
     <div class="header">
       <h2 class="h2 my-0">Themes</h2>
