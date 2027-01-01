@@ -1,5 +1,7 @@
 <script>
-  import { onMount } from "svelte";
+  import { onMount, untrack } from "svelte";
+  import { Modal } from "@merlin-chatou/sutairu";
+  import { Scroll } from "@merlin-chatou/sutairu/utils";
   import IconDetails from "./IconDetails.svelte";
   import HtmlSnippet from "./HtmlSnippet.svelte";
   import SvgSnippet from "./SvgSnippet.svelte";
@@ -7,13 +9,21 @@
   import { iconUri } from "../../lib/icons/SearchEngine.js";
   import { getCategoryByName } from "../../lib/icons/SearchEngine.js";
   import { normalizeHex } from "../../lib/icons/exportIcon.js";
+  import { TABS } from "../../lib/icons/iconUrl.js";
 
-  // Get current version
+  // name: the icon to show, null to close the modal
+  // onclose: the user closed the modal; onselecttab: the user picked a tab
+  let { name = null, tab: urlTab = TABS[0], onclose, onselecttab } = $props();
+
   let modal;
-  let icon = $state({ name: "", path: "" });
+  // The server sends the modal already open when the URL names an icon
+  const initiallyOpen = untrack(() => name !== null);
 
-  const TABS = ["html", "svg", "png", "jpg"];
-  let tab = $state("html");
+  // Keep the last icon and tab while the closing animation runs
+  let shownName = $state(untrack(() => name ?? ""));
+  let tab = $state(untrack(() => urlTab));
+  let icon = $derived({ name: shownName, path: shownName ? iconUri(shownName) : "" });
+
   let tabButtons = $state([]);
 
   // Download options, kept from one tab and one icon to the next
@@ -37,29 +47,78 @@
     }[event.key];
     if (target === undefined) return;
     event.preventDefault();
-    tab = TABS[target];
+    onselecttab?.(TABS[target]);
     tabButtons[target].focus();
   }
 
-  // Populate the modal on opening
+  $effect.pre(() => {
+    if (name === null) return;
+    shownName = name;
+    tab = urlTab;
+  });
+
+  // Whether the modal is open or opening, as far as this component asked
+  let isOpen = false;
+  let opener = null;
+  // The icon the user just closed: the URL follows a moment later
+  let closedName = null;
+
+  function open() {
+    isOpen = true;
+    opener = document.activeElement;
+    Modal.open("icon-modal");
+  }
+
   onMount(() => {
-    modal.addEventListener("onModalOpen", populateModal);
+    Modal.init();
+    if (name !== null) {
+      // Already visible: let Sutairu take over (scroll lock, focus) without the animation
+      modal.removeAttribute("open");
+      modal.classList.add("no-animation");
+      modal.addEventListener("onModalOpened", () => modal.classList.remove("no-animation"), { once: true });
+      open();
+    }
+
+    const handleClose = () => {
+      if (!isOpen) return; // closed by the URL, which is already right
+      isOpen = false;
+      closedName = name;
+      onclose?.();
+    };
+    const handleClosed = () => {
+      // An icon was asked for during the closing animation. Sutairu unlocks the
+      // scroll right after this event, so open once it is done.
+      if (name !== null && name !== closedName) queueMicrotask(open);
+      else if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
+    };
+    modal.addEventListener("onModalClose", handleClose);
+    modal.addEventListener("onModalClosed", handleClosed);
     return () => {
-      modal.removeEventListener("onModalOpen", populateModal);
+      modal?.removeEventListener("onModalClose", handleClose);
+      modal?.removeEventListener("onModalClosed", handleClosed);
+      // Leaving the page with the modal open must not leave the next one locked
+      Scroll.unlock();
     };
   });
 
-  async function populateModal(event) {
-    // Get trigger button and documentation ID
-    const triggerElement = event.triggerEvent.target.closest("[data-icon-name]");
-    if (triggerElement) {
-      icon.name = triggerElement.dataset.iconName;
-      icon.path = iconUri(icon.name);
+  // Follow the URL, including Back and Forward
+  let isMounted = false;
+  $effect(() => {
+    const next = name;
+    closedName = null;
+    if (!isMounted) {
+      isMounted = true; // onMount handles the first state
+      return;
     }
-  }
+    if (next !== null && !isOpen) open();
+    else if (next === null && isOpen) {
+      isOpen = false;
+      Modal.close("icon-modal");
+    }
+  });
 </script>
 
-<div class="modal" id="icon-modal" data-close-modal bind:this={modal}>
+<div class="modal" id="icon-modal" data-close-modal {...initiallyOpen ? { open: true } : {}} bind:this={modal}>
   <div class="modal-scroll">
     <div class="modal-content w-md max-100">
       <div class="header">
@@ -88,7 +147,7 @@
               aria-controls="icon-panel"
               tabindex={tab === format ? 0 : -1}
               bind:this={tabButtons[index]}
-              onclick={() => (tab = format)}
+              onclick={() => onselecttab?.(format)}
               onkeydown={handleTabKeydown}>{format.toUpperCase()}</button
             >
           {/each}

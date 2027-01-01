@@ -27,7 +27,7 @@
    *     import Page from "../v1.1.0/+page.svelte";
    *
    ********************************************************************************************/
-  import Page from "../../v1/icons/+page.svelte";
+  import Page from "../../../v1/icons/[[name]]/+page.svelte";
 </script>
 
 <Page />

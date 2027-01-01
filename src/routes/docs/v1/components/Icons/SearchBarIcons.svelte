@@ -1,6 +1,4 @@
 <script>
-  import { onMount } from "svelte";
-
   // Value passed from the parent component, representing the current search query
   export let value = '';
 
@@ -12,14 +10,6 @@
     value = '';
     if (searchIconsInput) searchIconsInput.value = '';
   }
-
-  // Check for URL query parameter "q" and set the value accordingly
-  onMount(() => {
-    const params = new URLSearchParams(window.location.search);
-    // Check for URL query parameter "q" and set the value accordingly
-    let urlQuery = params.get("q");
-    if (urlQuery) value = urlQuery; 
-  });
 </script>
 
 <div class="flex-x jc-center px-2">

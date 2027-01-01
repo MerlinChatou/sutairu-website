@@ -2,6 +2,13 @@
 
 Notable changes to the sutairu.dev website.
 
+## Unreleased
+
+- Each icon has its own address, like `/icons/address-card-solid`, which opens the icon window. `?tab=svg`, `?tab=png` or `?tab=jpg` chooses the tab. Back closes the window, and the search and scroll position stay.
+- Icon cards are links, so they can be opened in a new tab.
+- An unknown icon name gives a 404 page with the closest icons.
+- New `sitemap.xml` with every icon page.
+
 ## 1.10.0
 
 - Built with Sutairu 1.10.0. The icon search shows 19 new icons: Markdown (`i-markdown`, `i-file-markdown`), `i-eye-slash`, `i-copyright-letter` and the digit `i-nine`, with their styles.
