@@ -2,6 +2,11 @@
 
 Notable changes to the sutairu.dev website.
 
+## Unreleased
+
+- The legal page hides the contact address from spam robots: a button shows it. It also names the exact hosting service and the license of the fonts.
+- The license badge of the home page is served by the site: visitors' browsers no longer contact Shields.io.
+
 ## 1.10.2
 
 - Page views are counted with GoatCounter instead of Firebase Analytics: no cookies and no third-party script. The legal page explains what is measured and has a button to opt out.

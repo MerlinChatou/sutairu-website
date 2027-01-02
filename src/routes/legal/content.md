@@ -1,5 +1,6 @@
 <script>
   import AnalyticsOptOut from './AnalyticsOptOut.svelte';
+  import ContactEmail from './ContactEmail.svelte';
 </script>
 
 # Legal Notice & Privacy Policy
@@ -11,7 +12,7 @@
 This website (**sutairu.dev**) and the **Sutairu** open-source CSS framework (`@merlin-chatou/sutairu`) are published and maintained by:
 
 - **Name / Handle:** Merlin Chatou
-- **Contact:** [merlin.chatou@gmail.com](mailto:merlin.chatou@gmail.com)
+- **Contact:** <ContactEmail />
 - **Source Repositories:** [github.com/MerlinChatou/sutairu](https://github.com/MerlinChatou/sutairu) · [github.com/MerlinChatou/sutairu-website](https://github.com/MerlinChatou/sutairu-website)
 
 *In accordance with Article 1-1 of French Law No. 2004-575 of June 21, 2004 (LCEN), the publisher's full civil identity and residential address have been communicated to the hosting provider.*
@@ -22,7 +23,7 @@ This website (**sutairu.dev**) and the **Sutairu** open-source CSS framework (`@
 
 This website is hosted by:
 
-- **Provider:** Google Ireland Limited (Firebase Hosting)
+- **Provider:** Google Ireland Limited (Firebase App Hosting)
 - **Address:** Gordon House, Barrow Street, Dublin 4, Ireland
 - **Website:** [firebase.google.com](https://firebase.google.com)
 
@@ -44,12 +45,14 @@ To the fullest extent permitted by applicable law:
 
 Unless otherwise stated, the Sutairu framework, embedded SVG icons, and website source code are distributed under the **MIT License**. You are free to use, copy, modify, merge, publish, and distribute them in accordance with the license terms.
 
+The fonts served by this website are the work of their respective authors and remain under their own license, the **SIL Open Font License 1.1**.
+
 
 
 ## 5. Privacy Policy & Personal Data (GDPR)
 
 ### Data Collected
-- **Server & Infrastructure Logs:** When you visit `sutairu.dev`, the hosting infrastructure (Firebase Hosting / Google) automatically processes standard technical connection data—such as your IP address, browser type, operating system, and timestamps—for security, DDoS mitigation, and service delivery.
+- **Server & Infrastructure Logs:** When you visit `sutairu.dev`, the hosting infrastructure (Firebase App Hosting / Google) automatically processes standard technical connection data—such as your IP address, browser type, operating system, and timestamps—for security, DDoS mitigation, and service delivery.
 - **Audience Measurement:** This website uses [GoatCounter](https://www.goatcounter.com) to count page views, in order to understand how the documentation is used and improve the site. It sets no cookies. For each page view, your browser sends the page address (without its parameters), the page title and the site you come from. GoatCounter also receives your IP address and browser's User-Agent, as with any web request. It keeps them in memory for up to 8 hours to avoid counting the same visit twice, and does not write them to disk. Only statistics are stored: page views, referring sites, browser, operating system, language, and country or region. They are not combined with other data.
 - **Local Storage:** Your browser's `localStorage` may be used strictly to save interface preferences (such as your chosen color scheme or theme) and your choice not to be counted. This data stays on your device and is never transmitted to a server.
 
@@ -67,4 +70,6 @@ Technical logs are processed by Google on behalf of the publisher under Google's
 ### Your Rights Under GDPR
 If you are located in the European Economic Area (EEA) or the UK, you have the right to request access to, rectification of, or erasure of your personal data, as well as the right to restrict or object to processing at any time.
 
-To exercise any of these rights or ask a privacy-related question, contact: **[merlin.chatou@gmail.com](mailto:merlin.chatou@gmail.com)**. You also have the right to lodge a complaint with your local data protection authority (such as the **CNIL** in France).
+To exercise any of these rights or ask a privacy-related question, contact the publisher: <ContactEmail />
+
+You also have the right to lodge a complaint with your local data protection authority (such as the **CNIL** in France).
