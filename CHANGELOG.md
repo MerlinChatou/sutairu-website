@@ -2,7 +2,7 @@
 
 Notable changes to the sutairu.dev website.
 
-## Unreleased
+## 1.10.3
 
 - The legal page hides the contact address from spam robots: a button shows it. It also names the exact hosting service and the license of the fonts.
 - The license badge of the home page is served by the site: visitors' browsers no longer contact Shields.io.
