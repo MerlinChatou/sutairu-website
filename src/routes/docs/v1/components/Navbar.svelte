@@ -7,8 +7,9 @@
 </script>
 
 
-<nav class="pos-sticky top-0 z-sticky bg-container p-2 d-flex jc-between ai-center w-full bb-2">
-  <div class="flex-x gap-2">
+<nav class="pos-sticky top-0 z-sticky bg-container p-2 d-flex jc-between ai-center gap-3 w-full bb-2">
+  <!-- Both sides grow equally, so the search bar is centered while there is room, and shrinks when there is not -->
+  <div class="flex-x gap-2 flex-1">
     <a href="/" class="logo h-fit d-flex ai-center gap-1 td-none text-title">
       
       <i class="icon i-sutairu fs-3xl m-0 as-center text-white-0 bg-accent r-2"></i>
@@ -22,7 +23,7 @@
   <div></div>
   {/if}
 
-  <div class="d-flex ai-center gap-2">
+  <div class="d-flex ai-center jc-end gap-2 flex-1">
     <ThemeBadge />
     <ColorSchemeSelector />
   </div>

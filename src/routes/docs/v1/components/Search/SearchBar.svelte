@@ -25,8 +25,8 @@
   });
 </script>
 
-<div class="md:pos-abs md:left-middle d-none md:d-block">
-  <div class="input-group b-1 r-pill flex-x fs-sm md:w-md">
+<div class="d-none md:d-block md:w-md min-w-0">
+  <div class="input-group b-1 r-pill flex-x fs-sm w-full">
     <span class="flex-x as-center"><i class="icon icon-fit i-search fs-xl mx-1"></i></span>
     <input
       id="search-text"
