@@ -1,4 +1,4 @@
-// Page views, counted by GoatCounter (https://www.goatcounter.com): no cookie,
+// Page views and a few actions, counted by GoatCounter (https://www.goatcounter.com): no cookie,
 // no third-party script. The request is built here rather than by GoatCounter's
 // count.js, which also sends the screen width.
 
@@ -35,33 +35,52 @@ export function setOptOut(optOut) {
 }
 
 /**
- * Address of the request that counts a page view
- * @param {{ code: string, path: string, title?: string, referrer?: string }} view
+ * Address of the request that counts a page view, or an event (its name is the path)
+ * @param {{ code: string, path: string, title?: string, referrer?: string, event?: boolean }} hit
  */
-export function countUrl({ code, path, title, referrer }) {
+export function countUrl({ code, path, title, referrer, event }) {
   const params = new URLSearchParams({ p: path });
   if (title) params.set("t", title);
   if (referrer) params.set("r", referrer);
+  if (event) params.set("e", "true");
   return `https://${code}.goatcounter.com/count?${params}`;
 }
 
-/**
- * Counts a page view, on the live site only. Query strings are left out: they
- * can hold what the visitor typed (the icon search).
- * @param {{ referrer?: string }} [options] - the site the visitor comes from
- * @param {string} [code]
- */
-export function countPageView({ referrer } = {}, code = GOATCOUNTER_CODE) {
-  if (!code || location.hostname !== SITE_HOST || navigator.webdriver || hasOptedOut()) return;
+/** Only real visits of the live site are counted, and only if the visitor did not opt out */
+const isCounted = () => location.hostname === SITE_HOST && !navigator.webdriver && !hasOptedOut();
 
-  // /docs/latest/… and /docs/v1/… are copies: count them with their main address
-  const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute("href");
-  const path = new URL(canonical ?? location.href, location.href).pathname;
-
-  fetch(countUrl({ code, path, title: document.title, referrer }), {
+/** @param {Parameters<typeof countUrl>[0]} hit */
+function send(hit) {
+  fetch(countUrl(hit), {
     method: "POST",
     mode: "no-cors",
     credentials: "omit",
     keepalive: true,
   }).catch(() => {}); // Offline or blocked by an extension
+}
+
+/**
+ * Counts a page view. Query strings are left out: they can hold what the
+ * visitor typed (the icon search).
+ * @param {{ referrer?: string }} [options] - the site the visitor comes from
+ * @param {string} [code]
+ */
+export function countPageView({ referrer } = {}, code = GOATCOUNTER_CODE) {
+  if (!code || !isCounted()) return;
+
+  // /docs/latest/… and /docs/v1/… are copies: count them with their main address
+  const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute("href");
+  const path = new URL(canonical ?? location.href, location.href).pathname;
+  send({ code, path, title: document.title, referrer });
+}
+
+/**
+ * Counts an action that is not a page view. The name must never hold something
+ * the visitor typed. A new kind of event has to be added to the legal page.
+ * @param {string} name - "doc/layout/flex", "icon-copy/html/eye"…
+ * @param {string} [code]
+ */
+export function countEvent(name, code = GOATCOUNTER_CODE) {
+  if (!code || !isCounted()) return;
+  send({ code, path: name, event: true });
 }

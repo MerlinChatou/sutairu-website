@@ -1,6 +1,7 @@
 <script>
   import hljs from "highlight.js";
   import copy from "clipboard-copy";
+  import { countEvent } from "#lib/analytics.js";
   import { fly } from "svelte/transition";
   import { cubicOut } from 'svelte/easing';
   // Accept the icon name as a prop
@@ -13,6 +14,7 @@
 
   async function handleCopy() {
     await copy(codeString);
+    countEvent(`icon-copy/html/${name}`);
     copied = true;
     setTimeout(() => (copied = false), 50);
   }

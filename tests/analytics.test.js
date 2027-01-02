@@ -2,11 +2,11 @@
 // query strings or visitors who opted out.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { GOATCOUNTER_CODE, OPT_OUT_KEY, countPageView, countUrl } from "../src/lib/analytics.js";
+import { GOATCOUNTER_CODE, OPT_OUT_KEY, countEvent, countPageView, countUrl } from "../src/lib/analytics.js";
 import { readText, rootPackage } from "./helpers/project.js";
 
 /** Runs countPageView in a fake page and returns the requests it makes. */
-function count(t, { url = "https://sutairu.dev/icons?q=secret", canonical, optedOut, webdriver = false, referrer, code = "test" } = {}) {
+function count(t, { url = "https://sutairu.dev/icons?q=secret", canonical, optedOut, webdriver = false, referrer, event, code = "test" } = {}) {
   const requests = [];
   const globals = {
     location: new URL(url),
@@ -23,7 +23,8 @@ function count(t, { url = "https://sutairu.dev/icons?q=secret", canonical, opted
     Object.defineProperty(globalThis, name, { value, configurable: true, writable: true });
     t.after(() => (before ? Object.defineProperty(globalThis, name, before) : delete globalThis[name]));
   }
-  countPageView({ referrer }, code);
+  if (event) countEvent(event, code);
+  else countPageView({ referrer }, code);
   return requests;
 }
 
@@ -45,6 +46,16 @@ test("nothing is sent outside the live site, after an opt-out, by a robot or wit
   assert.equal(count(t, { optedOut: true }).length, 0);
   assert.equal(count(t, { webdriver: true }).length, 0);
   assert.equal(count(t, { code: "" }).length, 0);
+});
+
+test("an event has its name only, and follows the same rules as page views", (t) => {
+  const event = "icon-copy/html/eye";
+  const [request] = count(t, { event });
+  assert.deepEqual(Object.fromEntries(request.url.searchParams), { p: event, e: "true" });
+  assert.equal(request.options.credentials, "omit");
+  assert.equal(count(t, { event, optedOut: true }).length, 0);
+  assert.equal(count(t, { event, url: "http://localhost:5173/" }).length, 0);
+  assert.equal(count(t, { event, webdriver: true }).length, 0);
 });
 
 test("the site code is a name, not an address", () => {
