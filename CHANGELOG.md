@@ -2,7 +2,7 @@
 
 Notable changes to the sutairu.dev website.
 
-## Unreleased
+## 1.10.4
 
 - Opening an icon's address shows its window straight away: the list no longer flashes before it or when the page finishes loading.
 
