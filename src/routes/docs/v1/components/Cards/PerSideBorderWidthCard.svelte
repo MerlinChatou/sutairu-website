@@ -30,7 +30,7 @@
   <div class="body p-3 d-flex fd-col gap-3 ff-mono fs-sm" bind:this={body}>
     <div class="w-full p-2 text-center b-accent bg-subtle bt-3">bt-3</div>
     <div class="w-full p-2 text-center b-accent bg-subtle br-3">br-3</div>
-    <div class="w-full p-2 text-center b-accent bg-subtle bl-3">br-3</div>
+    <div class="w-full p-2 text-center b-accent bg-subtle bl-3">bl-3</div>
     <div class="w-full p-2 text-center b-accent bg-subtle bb-3">bb-3</div>
     <div class="w-full p-2 text-center b-accent bg-subtle bx-3">bx-3</div>
     <div class="w-full p-2 text-center b-accent bg-subtle by-3">by-3</div>
