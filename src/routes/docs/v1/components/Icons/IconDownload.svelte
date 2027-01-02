@@ -1,5 +1,6 @@
 <script>
   import ColorField from "./ColorField.svelte";
+  import { countEvent } from "#lib/analytics.js";
   import { iconPath } from "../../lib/icons/SearchEngine.js";
   import { MAX_SIZE, MIN_SIZE, downloadIcon, isValidSize, normalizeHex } from "../../lib/icons/exportIcon.js";
 
@@ -20,6 +21,7 @@
     error = "";
     try {
       await downloadIcon({ name, path, format, color, background: background ?? undefined, size: options.size });
+      countEvent(`icon-download/${format}/${name}`);
     } catch (cause) {
       error = cause instanceof Error ? cause.message : "The download failed";
     }

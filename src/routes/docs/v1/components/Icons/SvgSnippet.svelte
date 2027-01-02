@@ -1,6 +1,7 @@
 <script>
   import hljs from "highlight.js";
   import copy from "clipboard-copy";
+  import { countEvent } from "#lib/analytics.js";
   import { fly } from "svelte/transition";
   import { cubicOut } from 'svelte/easing';
   import { iconPath } from "../../lib/icons/SearchEngine";
@@ -16,6 +17,7 @@
 
   async function handleCopy() {
     await copy(codeString);
+    countEvent(`icon-copy/svg/${name}`);
     copied = true;
     setTimeout(() => (copied = false), 50);
   }

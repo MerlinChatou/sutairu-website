@@ -1,5 +1,6 @@
 <script>
   import { docsVersion } from "#lib/stores/docs.js";
+  import { countEvent } from "#lib/analytics.js";
   import { onMount } from "svelte";
   import { Scroll } from "@merlin-chatou/sutairu/utils";
 
@@ -77,6 +78,8 @@
 
     //hljs.highlightAll();
     highlightModalCode(modal);
+
+    countEvent(`doc/${documentationId}`);
   }
 </script>
 

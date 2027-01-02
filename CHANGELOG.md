@@ -11,6 +11,10 @@ Notable changes to the sutairu.dev website.
 
 - Opening an icon's address shows its window straight away: the list no longer flashes before it or when the page finishes loading.
 
+## Unreleased
+
+- GoatCounter also counts which documentation pages are opened, which icons are copied or downloaded, and design system exports. The opt-out applies to them too, and the legal page lists them.
+
 ## 1.10.3
 
 - The legal page hides the contact address from spam robots: a button shows it. It also names the exact hosting service and the license of the fonts.

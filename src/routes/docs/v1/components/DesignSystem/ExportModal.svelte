@@ -4,6 +4,7 @@
 -->
 <script>
   import copy from "clipboard-copy";
+  import { countEvent } from "#lib/analytics.js";
   import hljs from "highlight.js";
   import { buildDesignMd, buildTokensJson } from "../../lib/designSystem/spec.js";
 
@@ -31,6 +32,7 @@
 
   async function copyText() {
     await copy(text);
+    countEvent(`design-system-copy/${format}`);
     copied = true;
     setTimeout(() => (copied = false), 1500);
   }
@@ -42,6 +44,7 @@
     a.download = fileName;
     a.click();
     URL.revokeObjectURL(url);
+    countEvent(`design-system-download/${format}`);
   }
 </script>
 
