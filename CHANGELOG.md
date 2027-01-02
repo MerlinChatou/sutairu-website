@@ -2,6 +2,11 @@
 
 Notable changes to the sutairu.dev website.
 
+## 1.10.5
+
+- The boxes of the border radius card on the home page have more room around their text.
+- In the border color examples, the thicker top and bottom borders show at their real width.
+
 ## 1.10.4
 
 - Opening an icon's address shows its window straight away: the list no longer flashes before it or when the page finishes loading.
