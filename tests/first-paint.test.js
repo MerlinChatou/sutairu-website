@@ -55,3 +55,12 @@ test("the navbar has the hooks the second script fills in", () => {
   assert.match(readText("src/routes/docs/v1/components/Themes/ThemeBadge.svelte"), /data-theme-label/);
   assert.ok(html.lastIndexOf("<script>") > html.indexOf("%sveltekit.body%"));
 });
+
+test("an icon URL shows its modal from the first paint, without hiding it again", () => {
+  const dir = "src/routes/docs/v1/components/Icons";
+  const page = readText(`${dir}/IconsPage.svelte`);
+  assert.ok(page.indexOf("<IconModal ") < page.indexOf("<IconResults "), "the modal must come before the list");
+  // Sutairu finishes opening a modal when an animation with this prefix ends
+  assert.match(readText(`${dir}/IconModal.svelte`), /--su-modal-animation: su-modal-animation-still;/);
+  assert.match(readText("node_modules/@merlin-chatou/sutairu/lib/Modal.js"), /startsWith\("su-modal-animation-"\)/);
+});

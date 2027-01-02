@@ -72,10 +72,12 @@
   onMount(() => {
     Modal.init();
     if (name !== null) {
-      // Already visible: let Sutairu take over (scroll lock, focus) without the animation
+      // Already visible: let Sutairu take over (scroll lock, focus) with an
+      // animation that changes nothing. Even the 5 ms of "no-animation" start
+      // at opacity 0, which hides the modal for one frame.
       modal.removeAttribute("open");
-      modal.classList.add("no-animation");
-      modal.addEventListener("onModalOpened", () => modal.classList.remove("no-animation"), { once: true });
+      modal.classList.add("already-open");
+      modal.addEventListener("onModalOpened", () => modal.classList.remove("already-open"), { once: true });
       open();
     }
 
@@ -174,5 +176,25 @@
 <style>
   .dynamic-icon::before {
     mask-image: var(--icon-path);
+  }
+
+  /* The scroll is locked from the first paint, before Sutairu does it: a
+     scrollbar going away would move the modal */
+  :global(html:has(#icon-modal[open])) {
+    overflow: hidden;
+  }
+
+  /* Sutairu waits for the end of an animation with this prefix */
+  :global(#icon-modal.already-open) {
+    --su-modal-opening-duration: 1ms;
+    --su-modal-animation: su-modal-animation-still;
+    --su-modal-backdrop-animation: none;
+  }
+
+  @keyframes -global-su-modal-animation-still {
+    from,
+    to {
+      opacity: 1;
+    }
   }
 </style>

@@ -59,6 +59,10 @@
   );
 </script>
 
+<!-- Before the list: the browser paints the page while it downloads, and an icon
+     URL must not show the list alone first -->
+<IconModal name={icon?.name ?? null} {tab} onclose={closeIcon} onselecttab={selectTab} />
+
 <Navbar searchBarVisible={false} />
 <div class="px-1 tg-glow dotted-black-30 dark:dotted-white-875 min-h-100vh">
   <div class="d-flex fd-row gap-2 as-center jc-center mt-0 mb-2 pt-3">
@@ -81,7 +85,6 @@
 
 <Footer />
 
-<IconModal name={icon?.name ?? null} {tab} onclose={closeIcon} onselecttab={selectTab} />
 <ThemeModal />
 
 <svelte:head>
