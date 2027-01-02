@@ -163,7 +163,7 @@
 
     <div class="flex-x jc-center">
       <a href="https://github.com/MerlinChatou/sutairu/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="td-none flex-x hover:sc-105">
-        <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT license" />
+        <img src="/images/license-mit.svg" alt="MIT license" width="82" height="20" />
       </a>
     </div>
 
