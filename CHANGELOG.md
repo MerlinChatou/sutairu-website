@@ -2,7 +2,7 @@
 
 Notable changes to the sutairu.dev website.
 
-## Unreleased
+## 1.10.7
 
 - The search bar of the navbar shrinks in narrow windows instead of covering the logo and the theme button.
 - The per-side border widths card of the home page shows 3px borders, as its labels say.
