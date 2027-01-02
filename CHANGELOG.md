@@ -2,6 +2,15 @@
 
 Notable changes to the sutairu.dev website.
 
+## Unreleased
+
+- The search bar of the navbar shrinks in narrow windows instead of covering the logo and the theme button.
+- The per-side border widths card of the home page shows 3px borders, as its labels say.
+
+## 1.10.6
+
+- GoatCounter also counts which documentation pages are opened, which icons are copied or downloaded, and design system exports. The opt-out applies to them too, and the legal page lists them.
+
 ## 1.10.5
 
 - The boxes of the border radius card on the home page have more room around their text.
@@ -10,10 +19,6 @@ Notable changes to the sutairu.dev website.
 ## 1.10.4
 
 - Opening an icon's address shows its window straight away: the list no longer flashes before it or when the page finishes loading.
-
-## 1.10.6
-
-- GoatCounter also counts which documentation pages are opened, which icons are copied or downloaded, and design system exports. The opt-out applies to them too, and the legal page lists them.
 
 ## 1.10.3
 
