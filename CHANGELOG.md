@@ -2,6 +2,10 @@
 
 Notable changes to the sutairu.dev website.
 
+## Unreleased
+
+- Page views are counted with GoatCounter instead of Firebase Analytics: no cookies and no third-party script. The legal page explains what is measured and has a button to opt out.
+
 ## 1.10.1
 
 - Every page tells search engines its main address, so the copies under `/docs/latest` and `/docs/v1` are not indexed as separate pages.

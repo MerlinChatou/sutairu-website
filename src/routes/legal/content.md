@@ -1,6 +1,10 @@
+<script>
+  import AnalyticsOptOut from './AnalyticsOptOut.svelte';
+</script>
+
 # Legal Notice & Privacy Policy
 
-*Last updated: November 2026*
+*Last updated: January 2027*
 
 ## 1. Publisher & Maintainer
 
@@ -46,17 +50,21 @@ Unless otherwise stated, the Sutairu framework, embedded SVG icons, and website 
 
 ### Data Collected
 - **Server & Infrastructure Logs:** When you visit `sutairu.dev`, the hosting infrastructure (Firebase Hosting / Google) automatically processes standard technical connection data—such as your IP address, browser type, operating system, and timestamps—for security, DDoS mitigation, and service delivery.
-- **Analytics:** This website uses **Firebase Analytics** (Google) to collect aggregated, pseudonymous usage statistics (such as page views, navigation paths, and general device/region metrics) in order to understand how the documentation is used and improve the site.
-- **Local Storage:** Your browser's `localStorage` may be used strictly to save interface preferences (such as your chosen color scheme or theme in the playground). This data stays on your device and is never transmitted to a server.
+- **Audience Measurement:** This website uses [GoatCounter](https://www.goatcounter.com) to count page views, in order to understand how the documentation is used and improve the site. It sets no cookies. For each page view, your browser sends the page address (without its parameters), the page title and the site you come from. GoatCounter also receives your IP address and browser's User-Agent, as with any web request. It keeps them in memory for up to 8 hours to avoid counting the same visit twice, and does not write them to disk. Only statistics are stored: page views, referring sites, browser, operating system, language, and country or region. They are not combined with other data.
+- **Local Storage:** Your browser's `localStorage` may be used strictly to save interface preferences (such as your chosen color scheme or theme) and your choice not to be counted. This data stays on your device and is never transmitted to a server.
 
 ### Legal Basis
 - **Legitimate Interest** (Article 6(1)(f) GDPR) for technical server logs required to ensure website security and stability.
-- **Consent** (Article 6(1)(a) GDPR) for non-essential analytics cookies/identifiers where required by EU/EEA law.
+- **Legitimate Interest** (Article 6(1)(f) GDPR) for audience measurement, limited to anonymous statistics about this website. You can object at any time below.
+
+### Opt Out of Audience Measurement
+
+<AnalyticsOptOut />
 
 ### Data Retention & Third-Party Transfers
-Technical logs and analytics data are processed by Google on behalf of the publisher under Google's data processing terms and Standard Contractual Clauses (SCCs) for any transfers outside the European Economic Area. Data is retained only for as long as necessary for the purposes described above.
+Technical logs are processed by Google on behalf of the publisher under Google's data processing terms and Standard Contractual Clauses (SCCs) for any transfers outside the European Economic Area. Audience statistics are stored by GoatCounter on servers in Finland and Germany. Data is retained only for as long as necessary for the purposes described above.
 
 ### Your Rights Under GDPR
-If you are located in the European Economic Area (EEA) or the UK, you have the right to request access to, rectification of, or erasure of your personal data, as well as the right to restrict or object to processing and withdraw consent at any time.
+If you are located in the European Economic Area (EEA) or the UK, you have the right to request access to, rectification of, or erasure of your personal data, as well as the right to restrict or object to processing at any time.
 
 To exercise any of these rights or ask a privacy-related question, contact: **[merlin.chatou@gmail.com](mailto:merlin.chatou@gmail.com)**. You also have the right to lodge a complaint with your local data protection authority (such as the **CNIL** in France).
